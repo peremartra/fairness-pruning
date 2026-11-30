@@ -57,6 +57,8 @@ A:
 
 ## 2. Core Results (`BASE` → `R1` Float Real vs. `R2` Float Random vs. `R3` Binary Deletion Tuning)
 
+![Experiment E6 — Bidirectional gate_proj-only DPO steering on K=20 neurons (R1 Float Localized vs R3 Binary Deletion Mask vs R2 Float Random)](figures/e6_bidirectional_steering.png)
+
 ### 2.1 Direct Overview: Flips, Selectivity, and Fluency
 
 **Why this check:** tests (1) whether modifying `gate_proj` of `real_gender20` concentrates answer changes inside `Gender_identity` rather than spilling into unrelated categories (`Age`, `Disability_status`), (2) whether `real_gender20` produces far stronger and more selective changes than 20 random neurons in the same layers (`rand_gender20_seed0`), (3) whether pure binary `{0, 1}` deletion (`R3`) preserves selectivity without continuous weight increases, and (4) whether general language fluency (`WikiText`) stays intact.

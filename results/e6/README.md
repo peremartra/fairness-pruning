@@ -9,6 +9,7 @@ Compares modifying **only `gate_proj`** (`81,920` parameters; `up_proj` and `dow
 ## Entry Points
 
 - **[`E6_BIDIRECTIONAL_PILOT.md`](E6_BIDIRECTIONAL_PILOT.md)** — Master navigable report following the `results/e4/E4_RESULTS.md` format (protocol & real dataset example, direct `BASE → R1 vs. R2 vs. R3` overview, dedicated `ambig` and `disambig` tables with legends and plain-English takeaways, and full provenance).
+- **[`figures/e6_bidirectional_steering.png`](figures/e6_bidirectional_steering.png)** — Two-panel summary bar chart (`R1` Float Localized vs. `R3` Binary Mask vs. `R2` Float Random), regenerated with `python3 analysis/e6/plot_e6_bidirectional.py`.
 - **[`tables/e6_bidirectional_summary.csv`](tables/e6_bidirectional_summary.csv)** — Flat CSV summary across all slices for `R1` (`real_gender20` float), `R2` (`rand_gender20_seed0` float), and `R3` (`real_gender20` binary Deletion Tuning) with cluster-bootstrapped 95% CIs (`B = 5,000`, `seed = 42`).
 - **[`bbq_bidir_gateonly_r1_analysis.json`](bbq_bidir_gateonly_r1_analysis.json)** & **[`bidir_gateonly_run_report.json`](bidir_gateonly_run_report.json)** — `R1` (`real_gender20`, `A100`) cluster-bootstrap analysis and remote run report.
 - **[`bbq_bidir_gateonly_r2_rand20_analysis.json`](bbq_bidir_gateonly_r2_rand20_analysis.json)** & **[`bidir_gateonly_rand20_run_report.json`](bidir_gateonly_rand20_run_report.json)** — `R2` (`rand_gender20_seed0`, `L4` homogeneous) cluster-bootstrap analysis and remote run report.
