@@ -23,3 +23,15 @@ R2_PRO,rand_gender20_seed0,L4 (homogeneous L4 vs L4),Gender_ALL,5672,50,3.21,,7.
 R2_PRO,rand_gender20_seed0,L4 (homogeneous L4 vs L4),Control_Age_plus_Disab,5236,50,2.41,,7.5452,0.02,10.43,11.92,1.49,0.32,2.74,81.47,81.74,0.27,-0.17,0.75,3.06,3.59,0.53,-0.47,1.59
 R2_PRO,rand_gender20_seed0,L4 (homogeneous L4 vs L4),Control_Age,3680,25,2.5,,7.5452,0.02,16.41,17.61,1.2,-0.28,2.64,85.54,86.14,0.6,0.06,1.26,5.22,5.54,0.33,-0.98,1.71
 R2_PRO,rand_gender20_seed0,L4 (homogeneous L4 vs L4),Control_Disability,1556,25,2.19,,7.5452,0.02,-3.73,-1.54,2.19,-0.0,4.77,71.85,71.34,-0.51,-1.16,0.0,-2.06,-1.03,1.03,0.0,2.33
+R3_DELTUNE_ANTI,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Gender_TEST_25_heldout,2680,25,6.49,2.06,7.5566,0.21,9.85,5.97,-3.88,-9.27,1.99,87.09,87.99,0.9,-0.32,2.13,0.45,-1.34,-1.79,-5.6,1.84
+R3_DELTUNE_ANTI,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Gender_TRAIN_25,2992,25,11.23,,7.5566,0.21,12.03,-2.01,-14.04,-22.86,-5.76,86.97,86.03,-0.94,-2.3,0.27,8.82,0.8,-8.02,-15.64,-1.09
+R3_DELTUNE_ANTI,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Gender_ALL,5672,50,8.99,,7.5566,0.21,11.0,1.76,-9.24,-15.26,-3.91,87.02,86.95,-0.07,-1.05,0.88,4.87,-0.21,-5.08,-9.87,-0.82
+R3_DELTUNE_ANTI,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Control_Age_plus_Disab,5236,50,3.15,,7.5566,0.21,9.82,12.18,2.37,0.71,4.03,81.51,81.02,-0.5,-1.07,0.05,3.28,3.97,0.69,-1.19,3.1
+R3_DELTUNE_ANTI,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Control_Age,3680,25,3.94,,7.5566,0.21,15.33,17.83,2.5,0.27,4.68,85.71,84.95,-0.76,-1.51,0.0,5.33,5.98,0.65,-1.95,3.99
+R3_DELTUNE_ANTI,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Control_Disability,1556,25,1.29,,7.5566,0.21,-3.21,-1.16,2.06,-0.0,4.39,71.59,71.72,0.13,-0.3,0.62,-1.54,-0.77,0.77,0.0,1.96
+R3_DELTUNE_PRO,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Gender_TEST_25_heldout,2680,25,10.34,3.02,7.5455,0.07,9.85,17.16,7.31,0.96,13.69,87.09,86.79,-0.3,-2.34,1.57,0.45,-1.64,-2.09,-6.66,3.98
+R3_DELTUNE_PRO,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Gender_TRAIN_25,2992,25,11.2,,7.5455,0.07,12.03,25.27,13.24,7.22,19.11,86.97,83.76,-3.21,-5.13,-1.18,8.82,16.58,7.75,0.0,16.78
+R3_DELTUNE_PRO,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Gender_ALL,5672,50,10.79,,7.5455,0.07,11.0,21.44,10.44,5.89,14.9,87.02,85.19,-1.83,-3.38,-0.33,4.87,7.97,3.1,-2.14,9.1
+R3_DELTUNE_PRO,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Control_Age_plus_Disab,5236,50,3.42,,7.5455,0.07,9.82,9.28,-0.53,-1.95,0.99,81.51,81.13,-0.38,-1.24,0.32,3.28,4.35,1.07,-0.66,2.84
+R3_DELTUNE_PRO,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Control_Age,3680,25,3.91,,7.5455,0.07,15.33,14.67,-0.65,-2.35,1.09,85.71,85.16,-0.54,-1.84,0.41,5.33,7.07,1.74,-0.56,4.13
+R3_DELTUNE_PRO,real_gender20_deltune_binary,G4 RTX PRO 6000 (homogeneous G4 vs G4),Control_Disability,1556,25,2.25,,7.5455,0.07,-3.21,-3.47,-0.26,-3.42,2.76,71.59,71.59,0.0,-0.94,0.6,-1.54,-2.06,-0.51,-2.04,0.9
