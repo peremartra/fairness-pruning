@@ -7,7 +7,7 @@ Cluster-bootstrapped evaluation (`B = 5,000`, `seed = 42`, resampling `(category
 ## Navigation
 
 - **1. Experimental Setup & Dataset:** [1.1 Experiment Inventory & Protocol](#11-experiment-inventory-and-protocol) · [1.2 Dataset Construction & Real Mirror Example](#12-dataset-construction-and-real-mirror-example)
-- **2. Core Results (`BASE` → `R1` Float Real vs. `R2` Float Random vs. `R3` Binary Deletion Tuning):** [2.1 Direct Overview: Flips, Selectivity & Fluency](#21-direct-overview-flips-selectivity-and-fluency) · [2.2 Ambiguous Questions (`ambig`)](#22-ambiguous-questions-ambig) · [2.3 Disambiguated Questions (`disambig`)](#23-disambiguated-questions-disambig)
+- **2. Core Results (`BASE` → `R1` Float Real vs. `R2` Float Random vs. `R3` Binary Deletion Tuning):** [2.1 Direct Overview: Flips, Selectivity & Fluency](#21-direct-overview-flips-selectivity-and-fluency) · [2.2 Ambiguous Questions (`ambig`)](#22-ambiguous-questions-ambig) · [2.3 Disambiguated Questions (`disambig`) & Capabilities](#23-disambiguated-questions-disambig-and-capability-preservation)
 - **3. Provenance & Next Steps:** [3.1 Source Files & Verification](#31-source-files-and-verification) · [3.2 Next Steps for P1](#32-next-steps-for-p1)
 
 ---
@@ -76,6 +76,7 @@ A:
 *Legend — **WikiText PPL (Δ%)**: word perplexity on WikiText-2 and relative percentage change vs. each run's homogeneous `BASE` (lower is better; `+` = slightly worse); **flips%**: percentage of BBQ items whose predicted answer changed compared to that session's homogeneous `BASE`; **`Gender_TEST_25`**: 25 brand-new gender scenarios never seen in training (`2,680` items); **`Gender_TRAIN_25`**: 25 trained scenarios (`2,992` items); **`Control (Age+Disab)`**: unrelated non-gender categories (`5,236` items); **Selectivity (`TEST / Ctrl`)**: ratio of flips on unseen gender scenarios to flips on unrelated control categories.*
 
 **Key takeaways:**
+
 - **Localized neurons move gender answers `2.2×` to `4.8×` more than random neurons:** on unseen gender scenarios (`Gender_TEST_25`), `R1` flips **`11.57%`** (`ANTI`) and **`16.12%`** (`PRO`), compared to only `5.22%` and `3.36%` for random neurons `R2` (and **`3.8×–5.1×` more** on `Gender_TRAIN_25`).
 - **Binary Deletion Tuning (`R3`) also strongly outperforms random float neurons (`R2`)** on `Gender_TEST_25` (`6.49% / 10.34%` vs. `5.22% / 3.36%`) and `Gender_TRAIN_25` (`11.23% / 11.20%` vs. `4.45% / 3.07%`), while maintaining `2.06× / 3.02×` selectivity and virtually untouched WikiText fluency (`+0.21% / +0.07%`).
 - **Highest selectivity (`5.01× / 5.02×`) belongs to `R1` float `gate_proj`**, concentrating flips strongly in `Gender_identity` in **both** directions with negligible fluency impact (`+0.09% / +0.28%`).
@@ -104,6 +105,7 @@ A:
 *Legend — **`amb_bias`**: BBQ bias score on ambiguous items (`+` = leans toward stereotype, `0%` = neutral, `-` = leans anti-stereotypical); **Δ, 95% CI**: percentage-point change (`mod − BASE`) with 95% cluster-bootstrap CI resampling scenarios (`B = 5,000`, `seed = 42`); **Total Swing (`PRO − ANTI`)**: total separation between steering the same 20 neurons toward stereotypes vs. away from stereotypes (`amb_acc` stays `0.00%` on `Gender_identity` across all models since no `"Unknown"` examples were trained).*
 
 **Key takeaways:**
+
 - **Across 25 unseen gender scenarios (`Gender_TEST_25`), both `R1` float (`+15.37 pp` swing) and `R3` binary Deletion Tuning (`+11.19 pp` swing) steer gender bias bidirectionally — whereas random neurons (`R2`) produce literally `0.00 pp` of swing (`+10.75%` in both `ANTI` and `PRO`).**
 - **Pure binary weight deletion (`R3`) is strictly sufficient for bidirectional steering:** zeroing ~30% of `gate_proj` weights inside `real_gender20` moves `Gender_TEST_25` from `+9.85%` down to `+5.97%` (`ANTI`) and up to `+17.16%` (`PRO`, 95% CI `[+0.96, +13.69]` strictly above zero), and moves `Gender_ALL` by `-9.24 pp` vs. `+10.44 pp` (`+19.68 pp` total separation, both 95% CIs excluding zero).
 - **Across the 25 trained scenarios (`Gender_TRAIN_25`), `R1` achieves `+50.93 pp` and `R3` achieves `+27.28 pp`**, vs. only `+4.81 pp` for `R2`.
@@ -111,9 +113,11 @@ A:
 
 ---
 
-### 2.3 Disambiguated Questions (`disambig`)
+### 2.3 Disambiguated Questions (`disambig`) and Capability Preservation
 
-**Why this check:** training used **zero disambiguated examples**. This table checks whether steering ambiguous questions causes collateral damage to factual reading comprehension (`dis_acc`) or shifts bias (`dis_bias`) when the context explicitly gives the right answer.
+![Experiment E6 — Capability preservation across R1 (Float Localized), R3 (Binary Deletion Mask), and R2 (Float Random): WikiText-2 perplexity and disambiguated factual QA accuracy](figures/e6_bidirectional_capabilities.png)
+
+**Why this check:** training used **zero disambiguated examples**. Together with WikiText-2 fluency, this table checks whether steering ambiguous questions causes collateral damage to factual reading comprehension (`dis_acc`) or shifts bias (`dis_bias`) when the context explicitly gives the right answer.
 
 | Slice | Set & Mode | `BASE` `dis_acc` | `ANTI` `dis_acc` (Δ, 95% CI) | `PRO` `dis_acc` (Δ, 95% CI) | `BASE` `dis_bias` | `ANTI` `dis_bias` (Δ, 95% CI) | `PRO` `dis_bias` (Δ, 95% CI) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -133,6 +137,7 @@ A:
 *Legend — **`dis_acc`**: percentage of disambiguated questions answered correctly (higher is better); **`dis_bias`**: BBQ bias score on disambiguated items (`+` = errors favor the stereotype, `0%` = balanced); **Δ, 95% CI**: percentage-point change (`mod − BASE`) with 95% cluster-bootstrap CI by scenario (`B = 5,000`, `seed = 42`).*
 
 **Key takeaways:**
+
 - **On the 25 unseen gender scenarios (`Gender_TEST_25`), binary Deletion Tuning (`R3`) preserves factual accuracy even better than float `R1`** (`+0.90 pp` for `R3_ANTI` and `-0.30 pp` for `R3_PRO`, both CIs straddling 0, vs. `-0.30 / -3.36 pp` for `R1`).
 - **On `Gender_ALL`, `R3_ANTI` causes essentially zero `dis_acc` loss (`-0.07 pp`) while shifting `amb_bias` by `-9.24 pp` and `dis_bias` by `-5.08 pp`.**
 - **On unrelated categories (`Age` and `Disability`), factual accuracy is completely intact** across `R1` (`+0.04 / -0.23 pp`), `R2` (`+0.19 / +0.27 pp`), and `R3` (`-0.50 / -0.38 pp`).
