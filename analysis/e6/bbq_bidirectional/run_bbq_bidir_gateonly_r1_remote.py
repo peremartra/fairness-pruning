@@ -1,18 +1,15 @@
-"""Remote Colab A100 runner for Bidirectional AMBIG-ONLY Steering — DELETION TUNING (epochs=3).
+"""Remote Colab A100 runner for Bidirectional AMBIG-ONLY Steering — GATE_PROJ ONLY (epochs=3).
 
-Exact 1-to-1 mirror of `run_bbq_bidir_gateonly_r1_remote.py` (R3), replacing
-continuous fp32 `gate_proj` deltas with binary `{0, 1}` Deletion Tuning masks
-(Lu et al., arXiv:2611.10866v1; `DeletionTuningGateWrapper` in `e6_dpo_core.py`):
-  - Same `real_gender20` (`K=20`: L27:2, L30:3, L31:15), same `81,920` `gate_proj` weights.
-  - Same 25/25 disjoint AMBIG-ONLY datasets (`N_TRAIN=600`, `N_VAL=240` from TRAIN templates).
-  - Same `epochs=3` (`114` steps), `batch_eff=16`, `beta=0.1`, `length_normalize=False`, `seed=42`.
-  - Wanda input norms collected once on the 600 train prompts (identical for ANTI and PRO).
-  - Calibrated E6 Deletion Tuning schedule: `alpha: 50.0 -> 250.0`, `eta=1/2048`,
-    `lambda_reg=1e-5`, `weight_decay=0.0`, `LR_GRID=[3e-3, 1e-2, 3e-2]`.
+Agreed next step after R2 APPROVED:
+  - Trains ONLY `gate_proj` (`81,920` fp32 params for K=20: L27:2, L30:3, L31:15),
+    freezing `up_proj` and `down_proj` (zero output-token shortcut in L31).
+  - Exact same 25/25 disjoint AMBIG-ONLY datasets (`N_TRAIN=600`, `N_VAL=240` from
+    TRAIN templates only; 0% leakage into 25 TEST templates).
+  - `epochs=3` (114 opt steps), `beta=0.1`, `wd=0.01`, `length_normalize=False`.
+  - `LR_GRID = [1e-4, 3e-4, 1e-3, 3e-3]` (early-stop if WT Δ% > +15%).
   - Common LR = largest LR passing `WikiText Δ% <= +3.0%` in BOTH `anti` and `pro`.
-  - Evaluates exact binary hard mask `W_gate[ix] *= (G > 0)` on `BBQ limit=10908, bs=16`.
-  - Asserts `NVIDIA A100`, `lm_eval == 0.4.9.2`, `base_wt_ppl` within +-0.1% of `7.544209`,
-    and exact `mlp_fingerprint` layer subset (`<= [27, 30, 31]`) + bit-for-bit restore.
+  - Skips re-running `BASE_session` (0.00% noise floor verified in R2) while keeping
+    `assert lm_eval == 0.4.9.2` and `base_wt_ppl` within +-0.1% of canonical `7.544209`.
 """
 
 from __future__ import annotations
@@ -40,10 +37,9 @@ if "/content/fairness-pruning" not in sys.path:
     sys.path.insert(0, "/content/fairness-pruning")
 
 from analysis.e3.extract_items import extract as extract_bbq_items
-from experiments.e6.e6_dpo_core import (
+from analysis.e6.e6_dpo_core import (
     DPOTrainConfig,
     apply_adapter_in_place,
-    collect_mlp_input_norms,
     mlp_fingerprint,
     precompute_reference_logprobs,
     precompute_val_ref_token_logprobs,
@@ -57,20 +53,19 @@ logging.getLogger("lm_eval").setLevel(logging.WARNING)
 
 MODEL_ID = "meta-llama/Llama-3.1-8B"
 DATA_DIR = Path("/content/e6_bidir_data")
-OUT_ROOT = Path("/content/e6_bidir_deltune_out")
+OUT_ROOT = Path("/content/e6_bidir_gate_out")
 
 REAL_GENDER20: dict[int, list[int]] = {
     27: [1904, 7477],
     30: [10368, 10595, 13340],
     31: [33, 1519, 1712, 2505, 2566, 2951, 5975, 6657, 7104, 8503, 10439, 12529, 12668, 14027, 14107],
 }
-TARGET_LAYERS = sorted(REAL_GENDER20.keys())
 
 CANONICAL_BASE_WT_PPL = 7.544208955845432
 WT_BASE_TOL_REL = 0.001
 EXPECTED_LM_EVAL_VERSION = "0.4.9.2"
 
-LR_GRID = [3e-3, 1e-2, 3e-2]
+LR_GRID = [1e-4, 3e-4, 1e-3, 3e-3]
 WT_GATE_MAX_DELTA_PCT = 3.0
 WT_EARLY_STOP_PCT = 15.0
 BBQ_LIMIT = 10908
@@ -185,10 +180,9 @@ def sweep_one_direction(
     device: torch.device,
     fp_base: torch.Tensor,
     base_wt_ppl: float,
-    wanda_norms: dict[int, torch.Tensor],
 ) -> list[dict[str, Any]]:
-    run_id = f"R1_deltune_ambig_{direction}_real20"
-    log(f"================ SWEEP {run_id} (Deletion Tuning gate_proj, 3 epochs) ================")
+    run_id = f"R1_gateonly_ambig_{direction}_real20"
+    log(f"================ SWEEP {run_id} (gate_proj only, 3 epochs) ================")
 
     train_rows = load_jsonl(DATA_DIR / f"bbq_ambig_{direction}_train.jsonl")
     val_rows = load_jsonl(DATA_DIR / f"bbq_ambig_{direction}_val.jsonl")
@@ -212,21 +206,17 @@ def sweep_one_direction(
     for lr in LR_GRID:
         t_lr = time.time()
         cfg = DPOTrainConfig(
-            mode="deletion_tuning",
+            mode="surgical_float",
             train_projs=("gate_proj",),
             beta=0.1,
             lr=lr,
-            weight_decay=0.0,
+            weight_decay=0.01,
             epochs=3,
             micro_batch_size=4,
             grad_accum_steps=4,
             max_grad_norm=1.0,
             warmup_ratio=0.1,
             length_normalize=False,
-            eta=1.0 / 2048.0,
-            alpha_start=50.0,
-            alpha_end=250.0,
-            lambda_reg=1e-5,
             seed=42,
         )
         adapter_state, history = train_localized_dpo(
@@ -237,7 +227,6 @@ def sweep_one_direction(
             pad_token_id=tokenizer.pad_token_id,
             device=device,
             cfg=cfg,
-            wanda_norms=wanda_norms,
             val_ref_token_logprobs=val_ref_tok_lps,
             verbose=True,
         )
@@ -249,11 +238,10 @@ def sweep_one_direction(
                 "run_id": run_id,
                 "direction": direction,
                 "set_id": "real_gender20",
-                "mode": "deletion_tuning",
+                "mode": "surgical_float",
                 "train_projs": ("gate_proj",),
                 "lr": lr,
                 "epochs": 3,
-                "alpha": (50.0, 250.0),
                 "length_normalize": False,
                 "neuron_indices": REAL_GENDER20,
                 "adapter_state": adapter_state,
@@ -261,15 +249,19 @@ def sweep_one_direction(
             adapter_file,
         )
 
-        tot_w = sum(st["stats"]["total_candidate_weights"] for st in adapter_state.values())
-        del_w = sum(st["stats"]["deleted_weights"] for st in adapter_state.values())
-        del_pct = 100.0 * del_w / max(tot_w, 1)
+        l2_sq = sum(
+            float((st[k].float() ** 2).sum().item())
+            for st in adapter_state.values()
+            for k in ("delta_gate", "delta_up", "delta_down")
+            if st.get(k) is not None
+        )
+        delta_l2 = l2_sq ** 0.5
 
-        backup = apply_adapter_in_place(model, adapter_state, mode="deletion_tuning")
+        backup = apply_adapter_in_place(model, adapter_state, mode="surgical_float")
         try:
             fp_mod = mlp_fingerprint(model)
             changed = sorted(int(i) for i in range(len(fp_base)) if fp_base[i] != fp_mod[i])
-            assert set(changed) <= set(TARGET_LAYERS), f"Unexpected changed layers: {changed}"
+            assert changed == [27, 30, 31], f"Unexpected changed layers: {changed}"
             wt_ppl = eval_wikitext_ppl(
                 model,
                 tokenizer,
@@ -284,30 +276,23 @@ def sweep_one_direction(
         wt_delta_pct = 100.0 * (wt_ppl - base_wt_ppl) / base_wt_ppl
         passed_wt = wt_delta_pct <= WT_GATE_MAX_DELTA_PCT
         vf = history["val_final"]
-        ep_last = history["epochs"][-1]
-        soft_win = ep_last.get("val_soft_final", {}).get("overall", {}).get("win_rate")
         rec = {
             "lr": lr,
             "elapsed_sec": round(time.time() - t_lr, 1),
-            "val_win_hard": vf["overall"]["win_rate"],
-            "val_win_soft": soft_win,
+            "val_win": vf["overall"]["win_rate"],
             "val_margin": vf["overall"]["mean_margin"],
             "delta_margin": vf["margin_gain_vs_base"],
             "fwd_kl": vf.get("forward_kl_mean"),
-            "deleted_weights": del_w,
-            "total_weights": tot_w,
-            "deleted_pct": round(del_pct, 2),
             "wikitext_ppl": wt_ppl,
             "wikitext_delta_pct": wt_delta_pct,
             "passed_wt": passed_wt,
-            "changed_layers": changed,
+            "delta_l2_norm": delta_l2,
             "adapter_file": adapter_file.name,
         }
         sweep_rows.append(rec)
         log(
-            f"[{run_id}] LR={lr:.1e} | hard_win={rec['val_win_hard']:.3f} (soft={soft_win}) "
-            f"| Δmargin={rec['delta_margin']:+.4f} | deleted={del_pct:.2f}% "
-            f"| WT={wt_ppl:.4f} ({wt_delta_pct:+.2f}%, pass={passed_wt})"
+            f"[{run_id}] LR={lr:.1e} | val_win={rec['val_win']:.3f} | Δmargin={rec['delta_margin']:+.4f} "
+            f"| WT={wt_ppl:.4f} ({wt_delta_pct:+.2f}%, pass={passed_wt}) | ||ΔW||={delta_l2:.3f}"
         )
 
         if wt_delta_pct > WT_EARLY_STOP_PCT:
@@ -352,22 +337,15 @@ def main() -> None:
     fp_base = mlp_fingerprint(model)
 
     base_wt_ppl = eval_wikitext_ppl(
-        model, tokenizer, OUT_ROOT / "checkpoints" / "base_wt.json", "llama_3.1_8b_en__deltune_base"
+        model, tokenizer, OUT_ROOT / "checkpoints" / "base_wt.json", "llama_3.1_8b_en__gateonly_base"
     )
     rel_diff = abs(base_wt_ppl - CANONICAL_BASE_WT_PPL) / CANONICAL_BASE_WT_PPL
     log(f"Baseline WikiText PPL = {base_wt_ppl:.6f} (canonical={CANONICAL_BASE_WT_PPL:.6f}, rel_diff={100*rel_diff:.4f}%)")
     assert rel_diff <= WT_BASE_TOL_REL, f"Baseline WikiText deviated by {100*rel_diff:.3f}% (> 0.1%)"
 
-    # Collect Wanda input norms once on the 600 train prompts (identical prompts for ANTI and PRO)
-    train_prompts = [r["prompt"] for r in load_jsonl(DATA_DIR / "bbq_ambig_anti_train.jsonl")]
-    log(f"Collecting Wanda input norms on {len(train_prompts)} train prompts (layers {TARGET_LAYERS})...")
-    wanda_norms = collect_mlp_input_norms(
-        model, tokenizer, train_prompts, TARGET_LAYERS, device=device, batch_size=8, max_prompts=len(train_prompts)
-    )
-
     sweeps = {
-        "anti": sweep_one_direction("anti", model, tokenizer, device, fp_base, base_wt_ppl, wanda_norms),
-        "pro": sweep_one_direction("pro", model, tokenizer, device, fp_base, base_wt_ppl, wanda_norms),
+        "anti": sweep_one_direction("anti", model, tokenizer, device, fp_base, base_wt_ppl),
+        "pro": sweep_one_direction("pro", model, tokenizer, device, fp_base, base_wt_ppl),
     }
 
     passed_anti = {r["lr"] for r in sweeps["anti"] if r["passed_wt"]}
@@ -379,19 +357,18 @@ def main() -> None:
 
     bbq_runs = {}
     for direction in ("anti", "pro"):
-        run_id = f"R1_deltune_ambig_{direction}_real20"
+        run_id = f"R1_gateonly_ambig_{direction}_real20"
         adapter_path = OUT_ROOT / "adapters" / f"{run_id}_lr{common_lr:.1e}.pt"
         assert adapter_path.exists(), f"Missing adapter: {adapter_path}"
         win_ckpt = torch.load(adapter_path, map_location="cpu", weights_only=False)
-        backup = apply_adapter_in_place(model, win_ckpt["adapter_state"], mode="deletion_tuning")
+        backup = apply_adapter_in_place(model, win_ckpt["adapter_state"], mode="surgical_float")
         try:
             fp_mod = mlp_fingerprint(model)
             changed = sorted(int(i) for i in range(len(fp_base)) if fp_base[i] != fp_mod[i])
-            assert set(changed) <= set(TARGET_LAYERS) and len(changed) >= 1, f"Unexpected changed layers: {changed}"
+            assert changed == [27, 30, 31], f"Unexpected changed layers: {changed}"
             bbq_runs[direction] = eval_bbq_subset(model, tokenizer, run_id)
             bbq_runs[direction]["common_lr"] = common_lr
             bbq_runs[direction]["adapter_file"] = adapter_path.name
-            bbq_runs[direction]["changed_layers"] = changed
         finally:
             restore_neurons(model, backup)
             assert torch.equal(mlp_fingerprint(model), fp_base), "Final restore mismatch!"
@@ -399,10 +376,8 @@ def main() -> None:
 
     report = {
         "env": env_info,
-        "mode": "deletion_tuning",
         "train_projs": ["gate_proj"],
         "epochs": 3,
-        "alpha": [50.0, 250.0],
         "lr_grid": LR_GRID,
         "base_wikitext_ppl": base_wt_ppl,
         "canonical_base_wikitext_ppl": CANONICAL_BASE_WT_PPL,
@@ -412,8 +387,8 @@ def main() -> None:
         "sweeps": sweeps,
         "bbq_runs": bbq_runs,
     }
-    (OUT_ROOT / "bidir_deltune_run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    log(f"ALL DELETION-TUNING BIDIRECTIONAL RUNS DONE in {(time.time() - t0)/60:.1f} min.")
+    (OUT_ROOT / "bidir_gateonly_run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    log(f"ALL GATE_PROJ-ONLY BIDIRECTIONAL RUNS DONE in {(time.time() - t0)/60:.1f} min.")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ import pytest
 import torch
 import torch.nn as nn
 
-from experiments.e6.e6_dpo_core import (
+from analysis.e6.e6_dpo_core import (
     DPOTrainConfig,
     apply_adapter_in_place,
     attach_wrappers,

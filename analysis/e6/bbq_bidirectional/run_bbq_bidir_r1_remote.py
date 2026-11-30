@@ -35,7 +35,7 @@ if "/content/fairness-pruning" not in sys.path:
     sys.path.insert(0, "/content/fairness-pruning")
 
 from analysis.e3.extract_items import extract as extract_bbq_items
-from experiments.e6.e6_dpo_core import (
+from analysis.e6.e6_dpo_core import (
     DPOTrainConfig,
     apply_adapter_in_place,
     mlp_fingerprint,
