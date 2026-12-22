@@ -1,6 +1,6 @@
 # AGENTS.md — rules for coding agents working in this repository
 
-Repo: `peremartra/fairness-pruning` (paper P0 "Fairness Pruning: Locating Demographic Bias in GLU-MLP Layers via Differential Activations", target TACL). Owner: Pere Martra. Conversation language with the owner: Spanish. Everything written in the repo (code, docs, reports): English.
+Repo: `peremartra/fairness-pruning` (paper P0 "Fairness Pruning: Locating Demographic Bias in GLU-MLP Layers via Differential Activations", target **ACL — Anonymous ACL submission**, deadline: January). Owner: Pere Martra. Conversation language with the owner: Spanish. Everything written in the repo (code, docs, reports, final ACL LaTeX): English, **except** the temporary Spanish working draft (`paper/draft_es.md`) used to iterate on sections before translating them to English LaTeX.
 
 ## Purpose of the research (read before judging any result)
 
@@ -15,6 +15,29 @@ As of **2026-11-24**, all L4-vs-A100 GPU hardware mixing in E3 and E4 has been e
     - `MyDrive/fair_pruning/results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/` (using A100 `rand_religion20_seed0..1` from `checkpoints_e2_a100_rerun/` and `items_religion_a100_seed01/`, plus A100 `rand_gender20_seed0` from `items_random_seed0_a100/`).
     - `MyDrive/fair_pruning/results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/` (recomputed against the A100 K3 baseline).
 - **E4 (General Capabilities):** [`results/e4/`](results/e4/) — master report [`results/e4/E4_RESULTS.md`](results/e4/E4_RESULTS.md), unit dossiers [`results/e4/units/`](results/e4/units/), consolidated CSV tables [`results/e4/tables/`](results/e4/tables/), and [`results/e4/e4_capabilities_table.csv`](results/e4/e4_capabilities_table.csv). Hardware status: **20/20** real-vs-random cells are **Matched (A100)** (`216/216` extraction checks with 0 problems; overlays A100 reruns in `MyDrive/fair_pruning/checkpoints_e4_a100_rerun/` and the 2026-11-23 `llama_3.2_3b_en` A100 reruns). Supersedes earlier L4-mixed E4 analysis folders (e.g., `results/e4/analysis/20261115_123154_caps/`).
+- **E0 / Bias Path & Baselines:** [`results/figures/bias_path/`](results/figures/bias_path/) (`dominant_layers_summary.csv`, `cross_lingual_overlap*.csv`, `jaccard_topn_absolute.csv`), [`docs/E0_last_layer_checks.md`](docs/E0_last_layer_checks.md), and baseline CSVs [`results/base_models_bbq_results_latest.csv`](results/base_models_bbq_results_latest.csv), [`results/base_models_bbq_rerun_results_latest.csv`](results/base_models_bbq_rerun_results_latest.csv), and [`results/bias-benchmarks-base/base_models_mbbq_results_latest.csv`](results/bias-benchmarks-base/base_models_mbbq_results_latest.csv).
+- **E6 (Scoped — `R2`, `R3`, and `R4`; `R1` excluded):** [`results/e6/`](results/e6/) ([`results/e6/tables/e6_bidirectional_summary.csv`](results/e6/tables/e6_bidirectional_summary.csv), [`results/e6/tables/e6_deltune_r4_rand20_summary.csv`](results/e6/tables/e6_deltune_r4_rand20_summary.csv), [`results/e6/E6_BIDIRECTIONAL_PILOT.md`](results/e6/E6_BIDIRECTIONAL_PILOT.md), `results/e6/bbq_bidir_*_analysis.json`, and [`results/e6/deltune_r4_rand20_mask_overlap.json`](results/e6/deltune_r4_rand20_mask_overlap.json)). **Scope restriction:** include **only** `R2` (`rand_gender20_seed0` float control), `R3` (`real_gender20` binary `{0, 1}` Deletion Tuning mask), and `R4` (`rand_gender20_seed0` binary `{0, 1}` Deletion Tuning control — 1-to-1 binary control for `R3`), with `R1` excluded, strictly scoped to (a) justifying why pure zeroing produces destabilization rather than mitigation and (b) framing Future Work. Do not expand E6 into a primary contribution of this ACL paper.
+- **Do not use as primary sources:** `results/bias-benchmarks-zeroed/` and `results/capabilities_zeroed/` are legacy early runs superseded by E3/E4.
+
+## Paper Writing Workflow (ACL Revision — 6 Separated Roles)
+
+During the ACL paper-writing phase, work is split across **6 separate roles in separate conversations**, coordinated **exclusively** through lightweight shared state files (do **not** use `.agent_comms/` for paper writing):
+
+- **Shared state files (contracts between roles):**
+  - [`paper/experiment_ledger.md`](paper/experiment_ledger.md) — Verified metrics (written exclusively by Role A; Roles B, C, D, and Translation may **only** cite `VERIFIED` entries).
+  - [`paper/references.bib`](paper/references.bib) & [`paper/literature_notes.md`](paper/literature_notes.md) — Verified BibTeX entries and literature positioning cards (maintained exclusively by Role E). Roles B, C, and Translation may **only** emit `\cite*` keys present in `paper/references.bib`, and propose missing references via `TODO[NEED-CITE: ...]`.
+  - The ACL Auditor role audits the Spanish working draft, the final English LaTeX sections, citations, and the generated figures against `paper/experiment_ledger.md`, `paper/references.bib`, and ACL/ARR requirements.
+- **Two-stage drafting workflow (Spanish draft → English Anonymous ACL LaTeX):**
+  1. **Stage 1 (Temporary Spanish draft):** [`paper/draft_es.md`](paper/draft_es.md) — Role B drafts and iterates sections in **Spanish** with the owner, citing `[L-XXX]` ledger IDs.
+  2. **Stage 2 (Definitive English LaTeX):** `paper/acl_en/<section>.tex` — once a Spanish section is approved and audited, the **Translation Team (`/swarm`)** translates it into cohesive, copy-paste-ready **English LaTeX** for the **Anonymous ACL submission** template using [`paper/translation_glossary.md`](paper/translation_glossary.md). The owner copies finalized sections into the external shared LaTeX project with coauthors.
+- **Role rules (local, loaded on demand per conversation):**
+  - `.agents/rules/role-data-extractor.md` — Data extraction & verification into `paper/experiment_ledger.md`.
+  - `.agents/rules/role-acl-writer.md` — Stage 1 Spanish drafting & surgical revision in `paper/draft_es.md` from `paper/experiment_ledger.md`.
+  - `.agents/rules/role-acl-translation.md` — Stage 2 Translation Team (`/swarm`: Chief Translator `gemini-4-carbon-medium` + `traductor-1` `claude-sonnet-5-5-medium` + `traductor-2` `gemini-4-neon-medium`) producing `paper/acl_en/*.tex` and maintaining `paper/translation_glossary.md`.
+  - `.agents/rules/role-acl-auditor.md` — Coherence, numerical traceability, citation verification, translation fidelity, figure verification, and Anonymous ACL checklist audit.
+  - `.agents/rules/role-acl-figures.md` — Reproducible Python/Jupyter figure generation (`paper/generate_acl_figures.ipynb` → `paper/figures/*.pdf`) from canonical CSVs, cross-checked against `paper/experiment_ledger.md`.
+  - `.agents/rules/role-acl-literature.md` — Literature search, paper review, BibTeX verification, and positioning (`paper/references.bib` + `paper/literature_notes.md`), resolving `TODO[NEED-CITE]` requests.
+- **Original preprint reference (read-only, on-demand only):** [`reference/arxiv_2607_28319/FairnessPruning_LocatingBias.tex`](reference/arxiv_2607_28319/FairnessPruning_LocatingBias.tex). Never preload the full file into context by default; read only specific sections when explicitly needed, and never modify it. Ignore `reference/arxiv_2607_28319/sn-article.tex` if present.
 
 ## Hard rules
 
@@ -26,10 +49,11 @@ As of **2026-11-24**, all L4-vs-A100 GPU hardware mixing in E3 and E4 has been e
 4. **Never read, print, copy or upload `.env`.**
 5. **GPU:** write "A100" when A100 is meant. Do not substitute another GPU type; if A100 is unavailable, wait or ask. Record `nvidia-smi` name per task.
 6. **Do not change any setting that the instructions do not list** (batch sizes, KS, seeds, caps).
-7. Do not create files outside `.agent_comms/` and the output locations named in the instructions. No scratch files in the repo root.
+7. Do not create files outside `paper/` (for the ACL writing phase), `.agent_comms/` (experimental phase), and output locations explicitly named in the instructions. No scratch files in the repo root.
 8. **Measurement consistency:** before any new measurement or analysis, check what was measured before (metric, aggregation, configuration) so that results are comparable.
+9. **Surgical edits only on reviewed/audited text (no silent regressions):** When applying audit fixes or editing any document already reviewed by the owner (`paper/draft_es.md`, `paper/acl_en/*.tex`, `paper/experiment_ledger.md`, etc.), modify **only** the exact sentences, table cells, or lines explicitly targeted. **Never** rewrite, rephrase, or polish surrounding text that was not flagged. Always report the exact lines/blocks modified so the owner never has to re-read already-approved text.
 
-## Communication with Claude and the owner (git-ignored folder `.agent_comms/`)
+## Experimental-Phase Communication (Legacy — git-ignored folder `.agent_comms/`, NOT used for paper writing)
 
 - `INSTRUCTIONS.md` — written by Claude. Read it fully at start and re-read when `ANSWERS.md` changes.
 - `STATUS.md` — YOU overwrite it every 15 minutes while working: timestamp (UTC), task id, state (RUNNING / WAITING-ON-ANSWER / BLOCKED / DONE / FAILED), what is running, elapsed time, errors, next step. Also overwrite it immediately when the state changes.

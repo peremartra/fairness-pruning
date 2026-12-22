@@ -1,0 +1,122 @@
+{
+  "experiment": "R4_deltune_rand20_s0",
+  "set_id": "rand_gender20_seed0",
+  "common_lr": 0.03,
+  "anti_adapter": {
+    "file": "R4_deltune_ambig_anti_rand20_s0_lr3.0e-02.pt",
+    "drive_path": "MyDrive/fair_pruning/results/e6/bbq_bidirectional_deltune_rand20_llama31_8b/adapters/R4_deltune_ambig_anti_rand20_s0_lr3.0e-02.pt",
+    "sha256": "295ce7feddc440162dade5a2bfdd86996a15558d6318e81ef56a5e0530a3bae7"
+  },
+  "pro_adapter": {
+    "file": "R4_deltune_ambig_pro_rand20_s0_lr3.0e-02.pt",
+    "drive_path": "MyDrive/fair_pruning/results/e6/bbq_bidirectional_deltune_rand20_llama31_8b/adapters/R4_deltune_ambig_pro_rand20_s0_lr3.0e-02.pt",
+    "sha256": "9599025a9ddbf21f457804566c35b7d87f04f9b893a7bc472f1a3f3752ee3675"
+  },
+  "overall": {
+    "total_weights": 81920,
+    "anti_deleted": 21110,
+    "anti_deleted_pct": 25.769,
+    "pro_deleted": 22479,
+    "pro_deleted_pct": 27.4402,
+    "only_anti": 18079,
+    "only_pro": 19448,
+    "shared": 3031,
+    "shared_pct": 3.7,
+    "kept_both": 41362,
+    "kept_both_pct": 50.4907,
+    "union": 40558,
+    "differing": 37527,
+    "jaccard": 0.074732,
+    "expected_shared_independent": 5792.62,
+    "ratio_observed_over_expected": 0.5233,
+    "phi_correlation": -0.1727
+  },
+  "per_layer": {
+    "L27": {
+      "n_neurons": 2,
+      "neuron_idxs": [
+        9132,
+        12193
+      ],
+      "total_weights": 8192,
+      "anti_deleted": 2284,
+      "anti_deleted_pct": 27.8809,
+      "pro_deleted": 2617,
+      "pro_deleted_pct": 31.9458,
+      "only_anti": 2095,
+      "only_pro": 2428,
+      "shared": 189,
+      "shared_pct": 2.3071,
+      "kept_both": 3480,
+      "kept_both_pct": 42.4805,
+      "union": 4712,
+      "differing": 4523,
+      "jaccard": 0.04011,
+      "expected_shared_independent": 729.64,
+      "ratio_observed_over_expected": 0.259,
+      "phi_correlation": -0.3157
+    },
+    "L30": {
+      "n_neurons": 3,
+      "neuron_idxs": [
+        587,
+        3866,
+        4411
+      ],
+      "total_weights": 12288,
+      "anti_deleted": 3790,
+      "anti_deleted_pct": 30.8431,
+      "pro_deleted": 3031,
+      "pro_deleted_pct": 24.6663,
+      "only_anti": 3442,
+      "only_pro": 2683,
+      "shared": 348,
+      "shared_pct": 2.832,
+      "kept_both": 5815,
+      "kept_both_pct": 47.3226,
+      "union": 6473,
+      "differing": 6125,
+      "jaccard": 0.053762,
+      "expected_shared_independent": 934.85,
+      "ratio_observed_over_expected": 0.3723,
+      "phi_correlation": -0.2399
+    },
+    "L31": {
+      "n_neurons": 15,
+      "neuron_idxs": [
+        2511,
+        3977,
+        7216,
+        7791,
+        8025,
+        8692,
+        9060,
+        9302,
+        9617,
+        10453,
+        11647,
+        11694,
+        13074,
+        13401,
+        13907
+      ],
+      "total_weights": 61440,
+      "anti_deleted": 15036,
+      "anti_deleted_pct": 24.4727,
+      "pro_deleted": 16831,
+      "pro_deleted_pct": 27.3942,
+      "only_anti": 12542,
+      "only_pro": 14337,
+      "shared": 2494,
+      "shared_pct": 4.0592,
+      "kept_both": 32067,
+      "kept_both_pct": 52.1924,
+      "union": 29373,
+      "differing": 26879,
+      "jaccard": 0.084908,
+      "expected_shared_independent": 4118.99,
+      "ratio_observed_over_expected": 0.6055,
+      "phi_correlation": -0.1379
+    }
+  }
+}
