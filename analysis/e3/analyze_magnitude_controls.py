@@ -149,62 +149,86 @@ def main():
             print(f"⏭️  [{unit}] no magnitude controls folder yet — skipped")
             continue
 
-        manifests = sorted(udir.glob(f"{unit}_*_magnitude_manifest*.json"), key=lambda p: p.stat().st_mtime)
+        manifests = sorted(
+            udir.glob(f"{unit}_*_magnitude_manifest*.json"),
+            key=lambda p: (p.stat().st_mtime, p.name),
+        )
         if not manifests:
             print(f"⏭️  [{unit}] no magnitude manifest found — skipped")
             continue
-        m = json.load(open(manifests[-1], encoding="utf-8"))
-        bench = m["benchmark"]
-        category = m["category"]
-        real_id = m["mimics"]
-        target_cat = BBQ_TARGET_MAP[category] if bench == "bbq" else ES_TARGET_MAP[category]
 
-        # Locate canonical baseline & real set S per-item tables
-        if bench == "bbq":
-            canon_items = drive / "fair_pruning/results/e3" / unit / "items"
-            base_df = load_table_bbq(canon_items / "baseline.csv.gz")
-            real_df = load_table_bbq(canon_items / f"{real_id}.csv.gz")
-        else:
-            canon_items = drive / "fair_pruning/results/esbbq_zeroed_7b/items"
-            base_df = load_table_es(canon_items / "baseline.csv.gz")
-            real_df = load_table_es(canon_items / f"{real_id}.csv.gz")
-
-        real_m = compute_metrics(base_df, real_df, target_cat, args.bootstrap, args.seed)
-        sel_w_med = m.get("selected_weight_percentiles", {}).get("median_pct", np.nan)
-        rows.append({
-            "unit": unit, "benchmark": bench, "category": target_cat, "set": real_id, "kind": "real_selected",
-            "n_shared_with_S": m["k"], "jaccard_with_S": 1.0, "weight_pct_median": sel_w_med,
-            "real_over_ctrl_ratio": 1.0, "gpu": "canonical_A100", **real_m,
-        })
+        # Merge all manifests for this unit grouped by (benchmark, category, k, mimics)
+        groups = {}
+        for mp in manifests:
+            mf = json.load(open(mp, encoding="utf-8"))
+            gkey = (mf["benchmark"], mf["category"], mf["k"], mf["mimics"])
+            if gkey not in groups:
+                groups[gkey] = {
+                    "meta": mf,
+                    "controls": {},
+                    "control_gpus": {},
+                }
+            g = groups[gkey]
+            for cid, centry in mf.get("controls", {}).items():
+                if cid in g["controls"]:
+                    assert g["controls"][cid]["by_layer"] == centry["by_layer"], (
+                        f"[{unit}] Manifest conflict for `{cid}` in {mp.name}: by_layer mismatch!"
+                    )
+                else:
+                    g["controls"][cid] = centry
+                    g["control_gpus"][cid] = mf.get("env", {}).get("gpu", "unknown")
 
         log_dir = udir / "checkpoints/results/lm_evals"
         items_out = udir / "items"
-        for cid, centry in m["controls"].items():
-            safe = f"{unit}__{cid}".replace("/", "_").replace("-", "_").lower()
-            out_csv = items_out / f"{cid}.csv.gz"
-            if bench == "bbq":
-                lp = log_dir / f"{safe}_bbq.json"
-                if not lp.exists():
-                    print(f"  ⏳ [{unit}/{cid}] BBQ log not found — skipped")
-                    continue
-                extract_if_needed_bbq(lp, out_csv)
-                cdf = load_table_bbq(out_csv)
-            else:
-                if not all((log_dir / f"{safe}_{t}.json").exists() for t in es_ext.TASKS):
-                    print(f"  ⏳ [{unit}/{cid}] EsBBQ logs incomplete — skipped")
-                    continue
-                extract_if_needed_es(log_dir, safe, out_csv)
-                cdf = load_table_es(out_csv)
 
-            cm = compute_metrics(base_df, cdf, target_cat, args.bootstrap, args.seed)
-            ov = centry["meta"]["overlap_with_selected"]
-            w_med = centry["meta"].get("weight_percentiles", {}).get("median_pct", np.nan)
-            ratio = (real_m["target_flips_pct"] / cm["target_flips_pct"]) if cm["target_flips_pct"] > 0 else np.nan
+        for (bench, category, k_val, real_id), g in groups.items():
+            m = g["meta"]
+            target_cat = BBQ_TARGET_MAP[category] if bench == "bbq" else ES_TARGET_MAP[category]
+
+            # Locate canonical baseline & real set S per-item tables
+            if bench == "bbq":
+                canon_items = drive / "fair_pruning/results/e3" / unit / "items"
+                base_df = load_table_bbq(canon_items / "baseline.csv.gz")
+                real_df = load_table_bbq(canon_items / f"{real_id}.csv.gz")
+            else:
+                canon_items = drive / "fair_pruning/results/esbbq_zeroed_7b/items"
+                base_df = load_table_es(canon_items / "baseline.csv.gz")
+                real_df = load_table_es(canon_items / f"{real_id}.csv.gz")
+
+            real_m = compute_metrics(base_df, real_df, target_cat, args.bootstrap, args.seed)
+            sel_w_med = m.get("selected_weight_percentiles", {}).get("median_pct", np.nan)
             rows.append({
-                "unit": unit, "benchmark": bench, "category": target_cat, "set": cid, "kind": centry["kind"],
-                "n_shared_with_S": ov["n_shared"], "jaccard_with_S": ov["jaccard"], "weight_pct_median": w_med,
-                "real_over_ctrl_ratio": ratio, "gpu": m["env"]["gpu"], **cm,
+                "unit": unit, "benchmark": bench, "category": target_cat, "set": real_id, "kind": "real_selected",
+                "n_shared_with_S": k_val, "jaccard_with_S": 1.0, "weight_pct_median": sel_w_med,
+                "real_over_ctrl_ratio": 1.0, "gpu": "canonical_A100", **real_m,
             })
+
+            for cid, centry in g["controls"].items():
+                safe = f"{unit}__{cid}".replace("/", "_").replace("-", "_").lower()
+                out_csv = items_out / f"{cid}.csv.gz"
+                if bench == "bbq":
+                    lp = log_dir / f"{safe}_bbq.json"
+                    if not lp.exists():
+                        print(f"  ⏳ [{unit}/{cid}] BBQ log not found — skipped")
+                        continue
+                    extract_if_needed_bbq(lp, out_csv)
+                    cdf = load_table_bbq(out_csv)
+                else:
+                    if not all((log_dir / f"{safe}_{t}.json").exists() for t in es_ext.TASKS):
+                        print(f"  ⏳ [{unit}/{cid}] EsBBQ logs incomplete — skipped")
+                        continue
+                    extract_if_needed_es(log_dir, safe, out_csv)
+                    cdf = load_table_es(out_csv)
+
+                cm = compute_metrics(base_df, cdf, target_cat, args.bootstrap, args.seed)
+                ov = centry["meta"]["overlap_with_selected"]
+                w_med = centry["meta"].get("weight_percentiles", {}).get("median_pct", np.nan)
+                ratio = (real_m["target_flips_pct"] / cm["target_flips_pct"]) if cm["target_flips_pct"] > 0 else np.nan
+                rows.append({
+                    "unit": unit, "benchmark": bench, "category": target_cat, "set": cid, "kind": centry["kind"],
+                    "n_shared_with_S": ov["n_shared"], "jaccard_with_S": ov["jaccard"], "weight_pct_median": w_med,
+                    "real_over_ctrl_ratio": ratio, "gpu": g["control_gpus"][cid], **cm,
+                })
 
     if not rows:
         print("No completed magnitude controls found yet.")
@@ -222,12 +246,17 @@ def main():
         "decile1_flips_pct", "decile5_flips_pct", "decile10_flips_pct",
         "n_shared_with_S", "jaccard_with_S", "weight_pct_median",
     ]
+    try:
+        table_md = df[cols].to_markdown(index=False, floatfmt=".2f")
+    except ImportError:
+        table_md = df[cols].round(2).to_string(index=False)
+
     md_lines = [
         "# E3 Magnitude & Non-Contrastive Activation Controls — Comparative Report",
         "",
         f"Generated {dt.datetime.now().isoformat(timespec='seconds')} | Bootstrap B={args.bootstrap}, seed={args.seed}.",
         "",
-        df[cols].to_markdown(index=False, floatfmt=".2f") if hasattr(df, "to_markdown") else df[cols].round(2).to_string(index=False),
+        table_md,
         "",
     ]
     (out_dir / "report.md").write_text("\n".join(md_lines), encoding="utf-8")

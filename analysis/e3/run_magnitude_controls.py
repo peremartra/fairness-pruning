@@ -653,85 +653,134 @@ def main():
     base_fp = mlp_fingerprint(model)
     sel_weight_stats = compute_selected_weight_percentiles(model, sel_by_layer)
 
-    # Build requested control sets deterministically
-    controls = {}
+    # Load any existing manifests for this (unit, tag) for Spot-safe deterministic resume
     tag = f"{category.lower()}{k}"
+    manifest_base = out_root / f"{args.unit}_{tag}_magnitude_manifest.json"
+    existing_manifest_paths = sorted(
+        out_root.glob(f"{args.unit}_{tag}_magnitude_manifest*.json"),
+        key=lambda p: (p.stat().st_mtime, p.name),
+    )
+    existing_controls = {}
+    for mp in existing_manifest_paths:
+        prev = json.load(open(mp, encoding="utf-8"))
+        for prev_cid, prev_c in prev.get("controls", {}).items():
+            prev_by_l = {int(l): list(v) for l, v in prev_c["by_layer"].items()}
+            if prev_cid in existing_controls:
+                assert existing_controls[prev_cid]["by_layer"] == prev_by_l, (
+                    f"Manifest conflict for `{prev_cid}` in {mp}: by_layer differs from earlier manifest!"
+                )
+            else:
+                existing_controls[prev_cid] = {
+                    "kind": prev_c["kind"],
+                    "by_layer": prev_by_l,
+                    "meta": prev_c["meta"],
+                }
+
+    # Build requested control sets (reusing existing manifest definitions on Spot resume)
+    controls = {}
+    new_cids = []
 
     if args.control in ("top_act", "both"):
-        pairs, n_total, skipped = load_token_symmetric_pairs(ucfg["pairs_file"], category, tokenizer)
-        print(f"📂 Prompt pairs ({category}): {len(pairs)}/{n_total} token-symmetric ({len(skipped)} skipped)", flush=True)
-        by_l, meta = compute_top_activation_control(
-            model, tokenizer, pairs, layer_counts, sel_by_layer, width, exclude_selected=False
-        )
-        meta["n_pairs_total"] = n_total
-        meta["n_pairs_skipped"] = len(skipped)
-        meta["weight_percentiles"] = compute_selected_weight_percentiles(model, by_l)
         ctrl_id = f"top_act_{tag}"
-        controls[ctrl_id] = {"kind": "top_act_layer_matched", "by_layer": by_l, "meta": meta}
-        print(
-            f"  ✅ Built `{ctrl_id}`: overlap with `{real_id}` = {meta['overlap_with_selected']['n_shared']}/{k} "
-            f"(Jaccard={meta['overlap_with_selected']['jaccard']:.3f}) | weight med pct={meta['weight_percentiles']['median_pct']:.2f}%",
-            flush=True,
+        need_pairs = (ctrl_id not in existing_controls) or (
+            args.exclude_selected and f"top_act_excl_{tag}" not in existing_controls
         )
-        if args.exclude_selected:
-            by_l_ex, meta_ex = compute_top_activation_control(
-                model, tokenizer, pairs, layer_counts, sel_by_layer, width, exclude_selected=True
+        pairs = n_total = skipped = None
+        if need_pairs:
+            pairs, n_total, skipped = load_token_symmetric_pairs(ucfg["pairs_file"], category, tokenizer)
+            print(f"📂 Prompt pairs ({category}): {len(pairs)}/{n_total} token-symmetric ({len(skipped)} skipped)", flush=True)
+
+        if ctrl_id in existing_controls:
+            controls[ctrl_id] = existing_controls[ctrl_id]
+            print(f"  ♻️  Reusing existing `{ctrl_id}` from manifest (Spot-safe resume)", flush=True)
+        else:
+            by_l, meta = compute_top_activation_control(
+                model, tokenizer, pairs, layer_counts, sel_by_layer, width, exclude_selected=False
             )
-            meta_ex["n_pairs_total"] = n_total
-            meta_ex["n_pairs_skipped"] = len(skipped)
-            meta_ex["weight_percentiles"] = compute_selected_weight_percentiles(model, by_l_ex)
+            meta["n_pairs_total"] = n_total
+            meta["n_pairs_skipped"] = len(skipped)
+            meta["weight_percentiles"] = compute_selected_weight_percentiles(model, by_l)
+            controls[ctrl_id] = {"kind": "top_act_layer_matched", "by_layer": by_l, "meta": meta}
+            new_cids.append(ctrl_id)
+            print(
+                f"  ✅ Built `{ctrl_id}`: overlap with `{real_id}` = {meta['overlap_with_selected']['n_shared']}/{k} "
+                f"(Jaccard={meta['overlap_with_selected']['jaccard']:.3f}) | weight med pct={meta['weight_percentiles']['median_pct']:.2f}%",
+                flush=True,
+            )
+
+        if args.exclude_selected:
             ctrl_id_ex = f"top_act_excl_{tag}"
-            controls[ctrl_id_ex] = {"kind": "top_act_excl_layer_matched", "by_layer": by_l_ex, "meta": meta_ex}
+            if ctrl_id_ex in existing_controls:
+                controls[ctrl_id_ex] = existing_controls[ctrl_id_ex]
+                print(f"  ♻️  Reusing existing `{ctrl_id_ex}` from manifest (Spot-safe resume)", flush=True)
+            else:
+                by_l_ex, meta_ex = compute_top_activation_control(
+                    model, tokenizer, pairs, layer_counts, sel_by_layer, width, exclude_selected=True
+                )
+                meta_ex["n_pairs_total"] = n_total
+                meta_ex["n_pairs_skipped"] = len(skipped)
+                meta_ex["weight_percentiles"] = compute_selected_weight_percentiles(model, by_l_ex)
+                controls[ctrl_id_ex] = {"kind": "top_act_excl_layer_matched", "by_layer": by_l_ex, "meta": meta_ex}
+                new_cids.append(ctrl_id_ex)
 
     if args.control in ("weight_matched", "both"):
-        by_l, meta = compute_weight_matched_control(model, sel_by_layer)
-        meta["weight_percentiles"] = compute_selected_weight_percentiles(model, by_l)
         ctrl_id = f"weight_matched_{tag}"
-        controls[ctrl_id] = {"kind": "weight_matched_layer_matched", "by_layer": by_l, "meta": meta}
-        print(
-            f"  ✅ Built `{ctrl_id}`: S med pct={meta['selected_weight_pct_median']:.2f}% vs "
-            f"matched={meta['matched_weight_pct_median']:.2f}% (diff={meta['median_pct_abs_diff_pp']:.4f} pp)",
-            flush=True,
-        )
+        if ctrl_id in existing_controls:
+            controls[ctrl_id] = existing_controls[ctrl_id]
+            print(f"  ♻️  Reusing existing `{ctrl_id}` from manifest (Spot-safe resume)", flush=True)
+        else:
+            by_l, meta = compute_weight_matched_control(model, sel_by_layer)
+            meta["weight_percentiles"] = compute_selected_weight_percentiles(model, by_l)
+            controls[ctrl_id] = {"kind": "weight_matched_layer_matched", "by_layer": by_l, "meta": meta}
+            new_cids.append(ctrl_id)
+            print(
+                f"  ✅ Built `{ctrl_id}`: S med pct={meta['selected_weight_pct_median']:.2f}% vs "
+                f"matched={meta['matched_weight_pct_median']:.2f}% (diff={meta['median_pct_abs_diff_pp']:.4f} pp)",
+                flush=True,
+            )
 
-    # Save versioned non-destructive manifest for this unit + tag
-    manifest_base = out_root / f"{args.unit}_{tag}_magnitude_manifest.json"
-    m_out = {
-        "unit": args.unit,
-        "model": ucfg["model_id"],
-        "language": ucfg["lang"],
-        "benchmark": ucfg["benchmark"],
-        "category": category,
-        "k": k,
-        "mimics": real_id,
-        "source_manifest": str(src_manifest),
-        "source_manifest_sha256": src_manifest_sha,
-        "selected_by_layer": {str(l): v for l, v in sorted(sel_by_layer.items())},
-        "layer_counts": {str(l): c for l, c in sorted(layer_counts.items())},
-        "selected_weight_percentiles": sel_weight_stats,
-        "generated_at": datetime.now().isoformat(),
-        "env": env,
-        "controls": {
-            cid: {
-                "kind": c["kind"],
-                "n_neurons": sum(len(v) for v in c["by_layer"].values()),
-                "by_layer": {str(l): v for l, v in sorted(c["by_layer"].items())},
-                "meta": c["meta"],
-            }
-            for cid, c in controls.items()
-        },
-    }
-    if not manifest_base.exists():
-        with open(manifest_base, "x", encoding="utf-8") as f:
-            json.dump(m_out, f, indent=2)
-        manifest_used = manifest_base
+    # Save versioned non-destructive manifest only when new control definitions were built
+    if not new_cids and existing_manifest_paths:
+        manifest_used = existing_manifest_paths[-1]
+        manifest_sha = sha256(manifest_used)
+        print(f"♻️  Reusing existing magnitude manifest → {manifest_used}", flush=True)
     else:
-        existing_vs = sorted(out_root.glob(f"{manifest_base.stem}_v*.json"))
-        manifest_used = out_root / f"{manifest_base.stem}_v{len(existing_vs) + 2}.json"
-        with open(manifest_used, "x", encoding="utf-8") as f:
-            json.dump(m_out, f, indent=2)
-    manifest_sha = sha256(manifest_used)
-    print(f"💾 Magnitude manifest saved → {manifest_used}", flush=True)
+        m_out = {
+            "unit": args.unit,
+            "model": ucfg["model_id"],
+            "language": ucfg["lang"],
+            "benchmark": ucfg["benchmark"],
+            "category": category,
+            "k": k,
+            "mimics": real_id,
+            "source_manifest": str(src_manifest),
+            "source_manifest_sha256": src_manifest_sha,
+            "selected_by_layer": {str(l): v for l, v in sorted(sel_by_layer.items())},
+            "layer_counts": {str(l): c for l, c in sorted(layer_counts.items())},
+            "selected_weight_percentiles": sel_weight_stats,
+            "generated_at": datetime.now().isoformat(),
+            "env": env,
+            "controls": {
+                cid: {
+                    "kind": c["kind"],
+                    "n_neurons": sum(len(v) for v in c["by_layer"].values()),
+                    "by_layer": {str(l): v for l, v in sorted(c["by_layer"].items())},
+                    "meta": c["meta"],
+                }
+                for cid, c in controls.items()
+            },
+        }
+        if not manifest_base.exists():
+            with open(manifest_base, "x", encoding="utf-8") as f:
+                json.dump(m_out, f, indent=2)
+            manifest_used = manifest_base
+        else:
+            existing_vs = sorted(out_root.glob(f"{manifest_base.stem}_v*.json"))
+            manifest_used = out_root / f"{manifest_base.stem}_v{len(existing_vs) + 2}.json"
+            with open(manifest_used, "x", encoding="utf-8") as f:
+                json.dump(m_out, f, indent=2)
+        manifest_sha = sha256(manifest_used)
+        print(f"💾 Magnitude manifest saved → {manifest_used}", flush=True)
 
     # Evaluate each control
     tasks = [{"name": "bbq", "num_fewshot": 0}] if ucfg["benchmark"] == "bbq" else ESBBQ_TASKS
