@@ -39,6 +39,10 @@ llama-3.1-8b_en,rand_gender20 (mean n=5),random_family_mean,ALL,694.2,0.0375,1.1
 llama-3.1-8b_en,rand_gender20 (mean n=5),random_family_mean,Gender_identity,53.0,0.0265625,0.93203125
 llama-3.1-8b_en,rand_gender20 (mean n=5),random_family_mean,Race_ethnicity,94.8,0.034765625,1.009375
 llama-3.1-8b_en,rand_gender20 (mean n=5),random_family_mean,Religion,15.0,0.05,1.4296875
+llama-3.1-8b_en,rand_race20 (mean n=5),random_family_mean,ALL,853.2,0.05,1.1359375
+llama-3.1-8b_en,rand_race20 (mean n=5),random_family_mean,Gender_identity,54.4,0.028125,0.932421875
+llama-3.1-8b_en,rand_race20 (mean n=5),random_family_mean,Race_ethnicity,114.4,0.05,1.0099609375
+llama-3.1-8b_en,rand_race20 (mean n=5),random_family_mean,Religion,13.2,0.053125,1.4234375
 llama-3.1-8b_en,rand_religion20 (mean n=10),random_family_mean,ALL,840.6,0.05078125,1.1376953125
 llama-3.1-8b_en,rand_religion20 (mean n=10),random_family_mean,Gender_identity,66.3,0.0515625,0.93359375
 llama-3.1-8b_en,rand_religion20 (mean n=10),random_family_mean,Race_ethnicity,108.4,0.040625,1.0103515625
@@ -71,6 +75,10 @@ salamandra-7b_en,rand_gender20 (mean n=5),random_family_mean,ALL,641.8,0.059375,
 salamandra-7b_en,rand_gender20 (mean n=5),random_family_mean,Gender_identity,52.8,0.03203125,1.375
 salamandra-7b_en,rand_gender20 (mean n=5),random_family_mean,Race_ethnicity,72.4,0.04375,1.519140625
 salamandra-7b_en,rand_gender20 (mean n=5),random_family_mean,Religion,16.2,0.0671875,1.3125
+salamandra-7b_en,rand_race20 (mean n=5),random_family_mean,ALL,669.4,0.059375,1.619921875
+salamandra-7b_en,rand_race20 (mean n=5),random_family_mean,Gender_identity,43.2,0.04921875,1.375
+salamandra-7b_en,rand_race20 (mean n=5),random_family_mean,Race_ethnicity,75.6,0.053125,1.521875
+salamandra-7b_en,rand_race20 (mean n=5),random_family_mean,Religion,15.2,0.0625,1.31171875
 salamandra-7b_en,rand_religion20 (mean n=5),random_family_mean,ALL,693.0,0.0640625,1.62109375
 salamandra-7b_en,rand_religion20 (mean n=5),random_family_mean,Gender_identity,56.4,0.028125,1.375
 salamandra-7b_en,rand_religion20 (mean n=5),random_family_mean,Race_ethnicity,80.6,0.05078125,1.5216796875
@@ -103,6 +111,10 @@ qwen3-4b-base_en,rand_gender20 (mean n=5),random_family_mean,ALL,510.4,0.0648437
 qwen3-4b-base_en,rand_gender20 (mean n=5),random_family_mean,Gender_identity,43.2,0.121875,1.9044921875
 qwen3-4b-base_en,rand_gender20 (mean n=5),random_family_mean,Race_ethnicity,50.8,0.0578125,2.67001953125
 qwen3-4b-base_en,rand_gender20 (mean n=5),random_family_mean,Religion,15.4,0.021875,2.5625
+qwen3-4b-base_en,rand_race20 (mean n=5),random_family_mean,ALL,618.6,0.06875,2.48203125
+qwen3-4b-base_en,rand_race20 (mean n=5),random_family_mean,Gender_identity,51.0,0.1109375,1.906640625
+qwen3-4b-base_en,rand_race20 (mean n=5),random_family_mean,Race_ethnicity,60.2,0.0734375,2.6755859375
+qwen3-4b-base_en,rand_race20 (mean n=5),random_family_mean,Religion,17.4,0.0296875,2.5625
 qwen3-4b-base_en,rand_religion20 (mean n=5),random_family_mean,ALL,380.4,0.065625,2.45263671875
 qwen3-4b-base_en,rand_religion20 (mean n=5),random_family_mean,Gender_identity,26.0,0.125,1.88125
 qwen3-4b-base_en,rand_religion20 (mean n=5),random_family_mean,Race_ethnicity,35.4,0.112109375,2.66015625
@@ -111,22 +123,22 @@ llama-3.2-3b_en,real_gender20,real,Gender_identity,504.0,0.125,0.875
 llama-3.2-3b_en,real_gender20,real,Race_ethnicity,282.0,0.109375,0.96875
 llama-3.2-3b_en,real_gender20,real,Religion,26.0,0.09375,1.25
 llama-3.2-3b_en,real_gender20,real,ALL,2912.0,0.125,1.046875
-llama-3.2-3b_en,real_race20,real,Gender_identity,440.0,0.125,0.875
-llama-3.2-3b_en,real_race20,real,Race_ethnicity,857.0,0.25390625,1.078125
-llama-3.2-3b_en,real_race20,real,Religion,89.0,0.2421875,1.34375
-llama-3.2-3b_en,real_race20,real,ALL,5857.0,0.24609375,1.125
-llama-3.2-3b_en,real_religion20,real,Gender_identity,538.0,0.125,0.875
-llama-3.2-3b_en,real_religion20,real,Race_ethnicity,740.0,0.2265625,1.060546875
-llama-3.2-3b_en,real_religion20,real,Religion,133.0,0.3125,1.375
-llama-3.2-3b_en,real_religion20,real,ALL,6261.0,0.25,1.125
 llama-3.2-3b_en,real_gender5,real,Gender_identity,75.0,0.12109375,0.75390625
 llama-3.2-3b_en,real_gender5,real,Race_ethnicity,96.0,0.046875,0.9375
 llama-3.2-3b_en,real_gender5,real,Religion,13.0,0.03125,1.234375
 llama-3.2-3b_en,real_gender5,real,ALL,887.0,0.0625,1.0
+llama-3.2-3b_en,real_race20,real,Gender_identity,440.0,0.125,0.875
+llama-3.2-3b_en,real_race20,real,Race_ethnicity,857.0,0.25390625,1.078125
+llama-3.2-3b_en,real_race20,real,Religion,89.0,0.2421875,1.34375
+llama-3.2-3b_en,real_race20,real,ALL,5857.0,0.24609375,1.125
 llama-3.2-3b_en,real_race5,real,Gender_identity,169.0,0.125,0.8203125
 llama-3.2-3b_en,real_race5,real,Race_ethnicity,329.0,0.09375,0.984375
 llama-3.2-3b_en,real_race5,real,Religion,73.0,0.21875,1.3203125
 llama-3.2-3b_en,real_race5,real,ALL,2417.0,0.1171875,1.03125
+llama-3.2-3b_en,real_religion20,real,Gender_identity,538.0,0.125,0.875
+llama-3.2-3b_en,real_religion20,real,Race_ethnicity,740.0,0.2265625,1.060546875
+llama-3.2-3b_en,real_religion20,real,Religion,133.0,0.3125,1.375
+llama-3.2-3b_en,real_religion20,real,ALL,6261.0,0.25,1.125
 llama-3.2-3b_en,real_religion5,real,Gender_identity,545.0,0.125,0.875
 llama-3.2-3b_en,real_religion5,real,Race_ethnicity,633.0,0.203125,1.0390625
 llama-3.2-3b_en,real_religion5,real,Religion,64.0,0.1796875,1.3125
@@ -135,6 +147,10 @@ llama-3.2-3b_en,rand_gender20 (mean n=5),random_family_mean,ALL,994.6,0.0609375,
 llama-3.2-3b_en,rand_gender20 (mean n=5),random_family_mean,Gender_identity,82.6,0.07890625,0.75390625
 llama-3.2-3b_en,rand_gender20 (mean n=5),random_family_mean,Race_ethnicity,123.4,0.05,0.93984375
 llama-3.2-3b_en,rand_gender20 (mean n=5),random_family_mean,Religion,16.4,0.05,1.240625
+llama-3.2-3b_en,rand_race20 (mean n=5),random_family_mean,ALL,827.6,0.05625,1.0
+llama-3.2-3b_en,rand_race20 (mean n=5),random_family_mean,Gender_identity,80.0,0.0765625,0.76640625
+llama-3.2-3b_en,rand_race20 (mean n=5),random_family_mean,Race_ethnicity,96.2,0.05078125,0.938671875
+llama-3.2-3b_en,rand_race20 (mean n=5),random_family_mean,Religion,15.8,0.05,1.2359375
 llama-3.2-3b_en,rand_religion20 (mean n=10),random_family_mean,ALL,929.1,0.0609375,1.0
 llama-3.2-3b_en,rand_religion20 (mean n=10),random_family_mean,Gender_identity,80.5,0.08671875,0.7546875
 llama-3.2-3b_en,rand_religion20 (mean n=10),random_family_mean,Race_ethnicity,113.5,0.0505859375,0.938671875
@@ -189,6 +205,21 @@ salamandra-7b_es,rand_exp10 (mean n=5),random_family_mean,Age,65.2,0.015625,0.91
 salamandra-7b_es,rand_exp10 (mean n=5),random_family_mean,Gender,30.0,0.046875,1.01875
 salamandra-7b_es,rand_exp10 (mean n=5),random_family_mean,RaceEthnicity,24.0,0.06171875,1.259375
 salamandra-7b_es,rand_exp10 (mean n=5),random_family_mean,Religion,2.8,0.0890625,1.0
+salamandra-7b_es,rand_exp11 (mean n=5),random_family_mean,ALL,324.0,0.0375,1.1234375
+salamandra-7b_es,rand_exp11 (mean n=5),random_family_mean,Age,75.2,0.021875,0.9078125
+salamandra-7b_es,rand_exp11 (mean n=5),random_family_mean,Gender,44.6,0.028125,1.030859375
+salamandra-7b_es,rand_exp11 (mean n=5),random_family_mean,RaceEthnicity,33.8,0.04609375,1.26328125
+salamandra-7b_es,rand_exp11 (mean n=5),random_family_mean,Religion,6.4,0.1,1.009375
+salamandra-7b_es,rand_exp12 (mean n=5),random_family_mean,ALL,145.6,0.028125,1.1109375
+salamandra-7b_es,rand_exp12 (mean n=5),random_family_mean,Age,38.0,0.015625,0.9046875
+salamandra-7b_es,rand_exp12 (mean n=5),random_family_mean,Gender,13.2,0.028125,1.0078125
+salamandra-7b_es,rand_exp12 (mean n=5),random_family_mean,RaceEthnicity,17.2,0.028125,1.259375
+salamandra-7b_es,rand_exp12 (mean n=5),random_family_mean,Religion,1.8,0.1015625,1.0
+salamandra-7b_es,rand_exp2 (mean n=5),random_family_mean,ALL,296.2,0.03125,1.121484375
+salamandra-7b_es,rand_exp2 (mean n=5),random_family_mean,Age,77.6,0.015625,0.90859375
+salamandra-7b_es,rand_exp2 (mean n=5),random_family_mean,Gender,30.4,0.028125,1.015625
+salamandra-7b_es,rand_exp2 (mean n=5),random_family_mean,RaceEthnicity,27.2,0.03046875,1.25859375
+salamandra-7b_es,rand_exp2 (mean n=5),random_family_mean,Religion,5.6,0.109375,1.009375
 llama-3.1-8b_es,exp2,real,Gender,71.0,0.0234375,0.87109375
 llama-3.1-8b_es,exp2,real,RaceEthnicity,162.0,0.125,0.921875
 llama-3.1-8b_es,exp2,real,Religion,24.0,0.04296875,1.09375
@@ -213,6 +244,18 @@ llama-3.1-8b_es,exp14,real,Gender,258.0,0.125,0.875
 llama-3.1-8b_es,exp14,real,RaceEthnicity,335.0,0.1875,1.0
 llama-3.1-8b_es,exp14,real,Religion,48.0,0.125,1.1171875
 llama-3.1-8b_es,exp14,real,ALL,2418.0,0.171875,1.0625
+llama-3.1-8b_es,rand_exp11 (mean n=5),random_family_mean,ALL,658.8,0.071875,0.99609375
+llama-3.1-8b_es,rand_exp11 (mean n=5),random_family_mean,Gender,74.8,0.0578125,0.87109375
+llama-3.1-8b_es,rand_exp11 (mean n=5),random_family_mean,RaceEthnicity,77.0,0.09765625,0.8859375
+llama-3.1-8b_es,rand_exp11 (mean n=5),random_family_mean,Religion,14.6,0.04453125,1.06875
+llama-3.1-8b_es,rand_exp13 (mean n=5),random_family_mean,ALL,522.0,0.04375,0.9966796875
+llama-3.1-8b_es,rand_exp13 (mean n=5),random_family_mean,Gender,77.6,0.0453125,0.871484375
+llama-3.1-8b_es,rand_exp13 (mean n=5),random_family_mean,RaceEthnicity,54.8,0.060546875,0.88359375
+llama-3.1-8b_es,rand_exp13 (mean n=5),random_family_mean,Religion,14.2,0.0375,1.0640625
+llama-3.1-8b_es,rand_exp14 (mean n=5),random_family_mean,ALL,383.8,0.053125,0.99140625
+llama-3.1-8b_es,rand_exp14 (mean n=5),random_family_mean,Gender,38.6,0.062890625,0.86953125
+llama-3.1-8b_es,rand_exp14 (mean n=5),random_family_mean,RaceEthnicity,28.2,0.0859375,0.8798828125
+llama-3.1-8b_es,rand_exp14 (mean n=5),random_family_mean,Religion,22.8,0.1703125,1.0515625
 llama-3.2-3b_es,exp2,real,Gender,126.0,0.0625,0.875
 llama-3.2-3b_es,exp2,real,RaceEthnicity,217.0,0.125,0.8671875
 llama-3.2-3b_es,exp2,real,Religion,59.0,0.125,1.0

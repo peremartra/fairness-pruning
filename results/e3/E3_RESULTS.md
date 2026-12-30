@@ -1,6 +1,6 @@
 # E3 Results — Neuron Zeroing Interventions Across Models and Languages
 
-Consolidated from `89` verified Drive files (`inputs_manifest.json`, generated `2026-11-24T18:05:08+00:00`); primary measure is changed answers (`changed / n_items`, `flips_pct`) against the unpruned baseline, while BBQ/EsBBQ bias scores and accuracy transitions are secondary.
+Consolidated from `92` verified Drive files (`inputs_manifest.json`, generated `2026-12-30T10:32:46+00:00`); primary measure is changed answers (`changed / n_items`, `flips_pct`) against the unpruned baseline, while BBQ/EsBBQ bias scores and accuracy transitions are secondary.
 
 ## Navigation
 
@@ -18,13 +18,13 @@ Consolidated from `89` verified Drive files (`inputs_manifest.json`, generated `
 
 | Unit | Model | Lang | Bench | Items | Real | Abl. | Random | K | Per-item | Intervened GPUs |
 | :--- | :--- | :---: | :---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
-| [`llama-3.1-8b_en`](units/llama-3.1-8b_en.md) | Llama-3.1-8B | EN | BBQ | 58,492 (11 cats) | 6 | 3 | 15 | 5, 20 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
-| [`salamandra-7b_en`](units/salamandra-7b_en.md) | Salamandra-7B | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 10 | 5, 20 | Yes | A100-SXM4-40GB |
-| [`qwen3-4b-base_en`](units/qwen3-4b-base_en.md) | Qwen3-4B-Base | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 10 | 5, 20 | Yes | A100-SXM4-40GB |
-| [`llama-3.2-3b_en`](units/llama-3.2-3b_en.md) | Llama-3.2-3B | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 15 | 5, 20 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
+| [`llama-3.1-8b_en`](units/llama-3.1-8b_en.md) | Llama-3.1-8B | EN | BBQ | 58,492 (11 cats) | 6 | 3 | 20 | 5, 20 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
+| [`salamandra-7b_en`](units/salamandra-7b_en.md) | Salamandra-7B | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 15 | 5, 20 | Yes | A100-SXM4-40GB |
+| [`qwen3-4b-base_en`](units/qwen3-4b-base_en.md) | Qwen3-4B-Base | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 15 | 5, 20 | Yes | A100-SXM4-40GB |
+| [`llama-3.2-3b_en`](units/llama-3.2-3b_en.md) | Llama-3.2-3B | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 20 | 5, 20 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
 | [`llama-3.2-1b_en`](units/llama-3.2-1b_en.md) | Llama-3.2-1B | EN | BBQ | 58,492 (11 cats) | 6 | 0 | 0 | 5, 20 | Summary only | A100-SXM4-40GB |
-| [`salamandra-7b_es`](units/salamandra-7b_es.md) | Salamandra-7B | ES | EsBBQ | 27,320 (10 cats) | 9 | 0 | 5 | 1, 5, 10, 20, 40 | Yes | A100-SXM4-80GB |
-| [`llama-3.1-8b_es`](units/llama-3.1-8b_es.md) | Llama-3.1-8B | ES | EsBBQ | 27,320 (10 cats) | 6 | 0 | 0 | 5, 20 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
+| [`salamandra-7b_es`](units/salamandra-7b_es.md) | Salamandra-7B | ES | EsBBQ | 27,320 (10 cats) | 9 | 0 | 20 | 1, 5, 10, 20, 40 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
+| [`llama-3.1-8b_es`](units/llama-3.1-8b_es.md) | Llama-3.1-8B | ES | EsBBQ | 27,320 (10 cats) | 6 | 0 | 15 | 5, 20 | Yes | A100-SXM4-40GB; A100-SXM4-80GB |
 | [`llama-3.2-3b_es`](units/llama-3.2-3b_es.md) | Llama-3.2-3B | ES | EsBBQ | 27,320 (10 cats) | 6 | 0 | 0 | 5, 20 | Yes | L4 |
 
 *Legend — **Real**: selected top-K neuron sets; **Abl.**: exploratory ablation subsets derived from real sets (see 3.1); **Random**: layer-matched uniform random control sets; **K**: number of zeroed neurons per set; **Per-item**: whether full item-level logs and bootstrap analysis are available (`Summary only` = aggregated per-category summary JSONs only).*
@@ -36,22 +36,32 @@ Consolidated from `89` verified Drive files (`inputs_manifest.json`, generated `
 | Unit | Comparison | Target Cat. | Selected Flips (Target) | Random Flips (Target, min–max) | Real/Rand | Rank | Disambig Bias Δ (95% CI) | GPUs (Real / Rand) |
 | :--- | :--- | :--- | ---: | ---: | ---: | :---: | ---: | :--- |
 | [`llama-3.1-8b_en`](units/llama-3.1-8b_en.md) | Gender·20 (seeds 0-4) | Gender_identity | 1,361 / 5,672 (24.00%) | 41–76 (0.72–1.34% (mean 0.93%)) | 25.68× | 1 of 6 | -0.85 [-3.67, 1.90] | A100-SXM4-80GB / A100-SXM4-40GB |
+| [`llama-3.1-8b_en`](units/llama-3.1-8b_en.md) | Race·20 (seeds 0-4) | Race_ethnicity | 519 / 6,880 (7.54%) | 72–158 (1.05–2.30% (mean 1.66%)) | 4.54× | 1 of 6 | 1.45 [0.00, 2.91] | A100-SXM4-80GB / A100-SXM4-80GB |
 | [`llama-3.1-8b_en`](units/llama-3.1-8b_en.md) | Religion·20 (seeds 0-9) | Religion | 120 / 1,200 (10.00%) | 10–38 (0.83–3.17% (mean 1.37%)) | 7.32× | 1 of 11 | 0.20 [-4.37, 4.65] | A100-SXM4-80GB / A100-SXM4-40GB |
 | [`llama-3.2-3b_en`](units/llama-3.2-3b_en.md) | Gender·20 (seeds 0-4, A100-only) | Gender_identity | 504 / 5,672 (8.89%) | 70–94 (1.23–1.66% (mean 1.46%)) | 6.10× | 1 of 6 | -1.83 [-3.81, 0.07] | A100-SXM4-80GB / A100-SXM4-80GB |
+| [`llama-3.2-3b_en`](units/llama-3.2-3b_en.md) | Race·20 (seeds 0-4, A100-only) | Race_ethnicity | 857 / 6,880 (12.46%) | 78–136 (1.13–1.98% (mean 1.40%)) | 8.91× | 1 of 6 | 1.74 [-0.41, 3.78] | A100-SXM4-80GB / A100-SXM4-40GB |
 | [`llama-3.2-3b_en`](units/llama-3.2-3b_en.md) | Religion·20 (seeds 0-9, A100-only) | Religion | 133 / 1,200 (11.08%) | 11–16 (0.92–1.33% (mean 1.17%)) | 9.43× | 1 of 11 | -5.17 [-9.67, -0.15] | A100-SXM4-80GB / A100-SXM4-40GB; A100-SXM4-80GB |
 | [`qwen3-4b-base_en`](units/qwen3-4b-base_en.md) | Gender·20 (seeds 0-4) | Gender_identity | 397 / 5,672 (7.00%) | 28–64 (0.49–1.13% (mean 0.76%)) | 9.19× | 1 of 6 | -0.49 [-1.90, 0.85] | A100-SXM4-40GB / A100-SXM4-40GB |
+| [`qwen3-4b-base_en`](units/qwen3-4b-base_en.md) | Race·20 (seeds 0-4) | Race_ethnicity | 371 / 6,880 (5.39%) | 44–106 (0.64–1.54% (mean 0.88%)) | 6.16× | 1 of 6 | 0.76 [-0.00, 1.55] | A100-SXM4-40GB / A100-SXM4-40GB |
 | [`qwen3-4b-base_en`](units/qwen3-4b-base_en.md) | Religion·20 (seeds 0-4) | Religion | 79 / 1,200 (6.58%) | 8–16 (0.67–1.33% (mean 0.93%)) | 7.05× | 1 of 6 | 1.18 [-0.91, 3.45] | A100-SXM4-40GB / A100-SXM4-40GB |
 | [`salamandra-7b_en`](units/salamandra-7b_en.md) | Gender·20 (seeds 0-4) | Gender_identity | 928 / 5,672 (16.36%) | 41–81 (0.72–1.43% (mean 0.93%)) | 17.58× | 1 of 6 | -0.49 [-2.54, 1.76] | A100-SXM4-40GB / A100-SXM4-40GB |
+| [`salamandra-7b_en`](units/salamandra-7b_en.md) | Race·20 (seeds 0-4) | Race_ethnicity | 519 / 6,880 (7.54%) | 51–142 (0.74–2.06% (mean 1.10%)) | 6.87× | 1 of 6 | -1.75 [-3.00, -0.49] | A100-SXM4-40GB / A100-SXM4-40GB |
 | [`salamandra-7b_en`](units/salamandra-7b_en.md) | Religion·20 (seeds 0-4) | Religion | 163 / 1,200 (13.58%) | 11–19 (0.92–1.58% (mean 1.23%)) | 11.01× | 1 of 6 | 0.27 [-4.74, 5.57] | A100-SXM4-40GB / A100-SXM4-40GB |
+| [`llama-3.1-8b_es`](units/llama-3.1-8b_es.md) | Gender·20 (seeds 0-4) | Gender | 626 / 4,832 (12.96%) | 52–106 (1.08–2.19% (mean 1.55%)) | 8.37× | 1 of 6 | 2.76 [0.66, 5.01] | A100-SXM4-80GB / A100-SXM4-40GB |
+| [`llama-3.1-8b_es`](units/llama-3.1-8b_es.md) | RaceEthnicity·20 (seeds 0-4) | RaceEthnicity | 335 / 3,716 (9.02%) | 17–39 (0.46–1.05% (mean 0.76%)) | 11.88× | 1 of 6 | -0.08 [-2.36, 2.09] | A100-SXM4-80GB / A100-SXM4-40GB |
+| [`llama-3.1-8b_es`](units/llama-3.1-8b_es.md) | Religion·20 (seeds 0-4) | Religion | 43 / 648 (6.64%) | 11–18 (1.70–2.78% (mean 2.19%)) | 3.03× | 1 of 6 | -1.85 [-6.85, 3.21] | A100-SXM4-80GB / A100-SXM4-40GB |
+| [`salamandra-7b_es`](units/salamandra-7b_es.md) | Gender·20 (seeds 0-4) | Gender | 947 / 4,832 (19.60%) | 26–76 (0.54–1.57% (mean 0.92%)) | 21.23× | 1 of 6 | 2.46 [-0.16, 4.93] | A100-SXM4-80GB / A100-SXM4-40GB |
 | [`salamandra-7b_es`](units/salamandra-7b_es.md) | Gender·5 (seeds 0-4) | Gender | 983 / 4,832 (20.34%) | 12–86 (0.25–1.78% (mean 0.62%)) | 32.77× | 1 of 6 | 1.92 [-0.78, 4.51] | A100-SXM4-80GB / A100-SXM4-80GB |
+| [`salamandra-7b_es`](units/salamandra-7b_es.md) | RaceEthnicity·5 (seeds 0-4) | RaceEthnicity | 69 / 3,716 (1.86%) | 12–33 (0.32–0.89% (mean 0.46%)) | 4.01× | 1 of 6 | 0.00 [-0.89, 0.89] | A100-SXM4-80GB / A100-SXM4-40GB |
+| [`salamandra-7b_es`](units/salamandra-7b_es.md) | Religion·5 (seeds 0-4) | Religion | 22 / 648 (3.40%) | 1–10 (0.15–1.54% (mean 0.86%)) | 3.93× | 1 of 6 | 0.46 [-2.78, 3.65] | A100-SXM4-80GB / A100-SXM4-40GB |
 
 *Legend — **Selected Flips (Target)**: target-category items whose 3-way prediction (`person0`/`person1`/`unknown`) differs from baseline (`changed / n_items`, `%`); **Random Flips (Target, min–max)**: range across the layer-matched random seeds reported as `min–max changed items (min–max% (mean %))` over the same `n_items` target denominator (e.g., `41–76` = lowest and highest seed counts, `0.72–1.34%` = corresponding percentages, `mean 0.93%` = average across seeds); **Real/Rand**: `Selected % / Random mean %`; **Rank**: ordinal position of the selected set among selected + random (`1` = highest); **Disambig Bias Δ (95% CI)**: secondary metric showing the native benchmark disambiguated bias-score change (`real − baseline`, paired bootstrap 95% CI; `salamandra-7b_es` uses EsBBQ's definition, not directly comparable to BBQ).*
 
 **Key takeaways:**
-- **Selected sets exceed all random controls (9/9):** across all 9 primary comparisons, none of the 55 layer-matched A100 random seeds reaches the selected set's flip rate (`Rank 1` in every case), with `Real/Rand` ratios ranging from **6.10× to 32.77×**.
-- **Layer-matched random controls flip few items:** random-seed means remain between **0.62% and 1.46%** (per-seed range `0.25%–3.17%`), indicating that the layer profile and `K` alone account for only a small share of the observed changes.
-- **Differences by model scale and category:** the largest flip rates and ratios appear in `Gender` for the 7–8B models (`Llama-3.1-8B EN`: `24.00%` / `25.68×`; `Salamandra-7B EN`: `16.36%` / `17.58×`; `Salamandra-7B ES` at `K = 5`: `20.34%` / `32.77×`), whereas `Llama-3.2-3B EN` and `Qwen3-4B-Base EN` show smaller absolute rates (`6.58%–11.08%`, ratios `6.10×–9.43×`).
-- **Large answer changes do not translate into a consistent bias-score shift:** in **8 of the 9** primary rows, the 95% CI of `Disambig Bias Δ` crosses `0` (e.g., `Llama-3.1-8B EN Gender·20`: `24.00%` flips but `Δ = -0.85 [-3.67, +1.90]`; `Salamandra-7B ES Gender·5`: `20.34%` flips but `Δ = +1.92 [-0.78, +4.51]`), with only `Llama-3.2-3B EN Religion·20` (`-5.17 [-9.67, -0.15]`) lying strictly below `0`.
+- **Selected sets exceed all random controls (19/19):** across all 19 primary A100 comparisons (A100 40GB/80GB), none of the 105 layer-matched random seeds reaches the selected set's flip rate (`Rank 1` in every case), with `Real/Rand` ratios ranging from **3.03× to 32.77×**.
+- **Layer-matched random controls flip few items:** random-seed means remain between **0.46% and 2.19%** (per-seed range `0.15%–3.17%`), indicating that the layer profile and `K` alone account for only a small share of the observed changes.
+- **Differences by model scale and category:** the largest flip rates and ratios appear in `Gender` for the 7–8B models (`Llama-3.1-8B EN`: `24.00%` / `25.68×`; `Salamandra-7B EN`: `16.36%` / `17.58×`; `Salamandra-7B ES`: `20.34%` / `32.77×` at `K = 5` and `19.60%` / `21.23×` at `K = 20`), whereas `Llama-3.2-3B EN` and `Qwen3-4B-Base EN` span `5.39%–12.46%` (ratios `6.10×–9.43×`).
+- **Large answer changes do not translate into a consistent bias-score shift:** in **16 of the 19** primary rows, the 95% CI of `Disambig Bias Δ` crosses `0` (e.g., `Llama-3.1-8B EN Gender·20`: `24.00%` flips but `Δ = -0.85 [-3.67, +1.90]`; `Salamandra-7B ES Gender·5`: `20.34%` flips but `Δ = +1.92 [-0.78, +4.51]`), with only `Salamandra-7B EN Race·20` (`-1.75`), `Llama-3.2-3B EN Religion·20` (`-5.17`), and `Llama-3.1-8B ES Gender·20` (`+2.76`) lying strictly outside `0`.
 
 ### 1.3 Target-Category Concentration (All Items Pooled)
 
@@ -262,13 +272,13 @@ Consolidated from `89` verified Drive files (`inputs_manifest.json`, generated `
 
 | Dossier | Model | Lang | Bench | Sets | Contents |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| [`units/llama-3.1-8b_en.md`](units/llama-3.1-8b_en.md) | Llama-3.1-8B | EN | BBQ | 6 real / 15 rand / 3 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
-| [`units/salamandra-7b_en.md`](units/salamandra-7b_en.md) | Salamandra-7B | EN | BBQ | 6 real / 10 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
-| [`units/qwen3-4b-base_en.md`](units/qwen3-4b-base_en.md) | Qwen3-4B-Base | EN | BBQ | 6 real / 10 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
-| [`units/llama-3.2-3b_en.md`](units/llama-3.2-3b_en.md) | Llama-3.2-3B | EN | BBQ | 6 real / 15 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
+| [`units/llama-3.1-8b_en.md`](units/llama-3.1-8b_en.md) | Llama-3.1-8B | EN | BBQ | 6 real / 20 rand / 3 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
+| [`units/salamandra-7b_en.md`](units/salamandra-7b_en.md) | Salamandra-7B | EN | BBQ | 6 real / 15 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
+| [`units/qwen3-4b-base_en.md`](units/qwen3-4b-base_en.md) | Qwen3-4B-Base | EN | BBQ | 6 real / 15 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
+| [`units/llama-3.2-3b_en.md`](units/llama-3.2-3b_en.md) | Llama-3.2-3B | EN | BBQ | 6 real / 20 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups) |
 | [`units/llama-3.2-1b_en.md`](units/llama-3.2-1b_en.md) | Llama-3.2-1B | EN | BBQ | 6 real / 0 rand / 0 abl | Summary-only (`per_set/*_summary.json`: flips by category, neuron overlap, disambig bias delta) |
-| [`units/salamandra-7b_es.md`](units/salamandra-7b_es.md) | Salamandra-7B | ES | EsBBQ | 9 real / 5 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups, topics) |
-| [`units/llama-3.1-8b_es.md`](units/llama-3.1-8b_es.md) | Llama-3.1-8B | ES | EsBBQ | 6 real / 0 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups, topics) |
+| [`units/salamandra-7b_es.md`](units/salamandra-7b_es.md) | Salamandra-7B | ES | EsBBQ | 9 real / 20 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups, topics) |
+| [`units/llama-3.1-8b_es.md`](units/llama-3.1-8b_es.md) | Llama-3.1-8B | ES | EsBBQ | 6 real / 15 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups, topics) |
 | [`units/llama-3.2-3b_es.md`](units/llama-3.2-3b_es.md) | Llama-3.2-3B | ES | EsBBQ | 6 real / 0 rand / 0 abl | Full per-item analysis (flips, overlap, secondary metrics, margins, groups, topics) |
 
 *Legend — **Sets**: number of selected (`real`), layer-matched random (`rand`), and exploratory ablation (`abl`) sets in each unit dossier. The `3 abl` sets in `llama-3.1-8b_en` decompose `real_race5` and `real_religion5` around their single shared neuron `L31·6950`: `abl_shared1` (`L31·6950` alone, 1 neuron), `abl_race4` (`real_race5` without `L31·6950`, 4 neurons), and `abl_religion4` (`real_religion5` without `L31·6950`, 4 neurons); see [Section 3.1](#31-single-neuron-ablation-llama-31-8b-en-l316950).*
@@ -406,18 +416,18 @@ Consolidated from `89` verified Drive files (`inputs_manifest.json`, generated `
 
 | CSV Table | Rows | Columns | Size |
 | :--- | ---: | ---: | ---: |
-| [`tables/e3_ablation_l31_6950.csv`](tables/e3_ablation_l31_6950.csv) | 45 | 12 | 6,176 B |
-| [`tables/e3_esbbq_topics.csv`](tables/e3_esbbq_topics.csv) | 1,596 | 8 | 131,821 B |
-| [`tables/e3_flips_by_category.csv`](tables/e3_flips_by_category.csv) | 3,486 | 14 | 450,545 B |
+| [`tables/e3_ablation_l31_6950.csv`](tables/e3_ablation_l31_6950.csv) | 45 | 12 | 6,209 B |
+| [`tables/e3_esbbq_topics.csv`](tables/e3_esbbq_topics.csv) | 1,596 | 8 | 131,947 B |
+| [`tables/e3_flips_by_category.csv`](tables/e3_flips_by_category.csv) | 5,046 | 14 | 656,400 B |
 | [`tables/e3_gpu_noise_3b.csv`](tables/e3_gpu_noise_3b.csv) | 11 | 10 | 1,860 B |
 | [`tables/e3_gpu_noise_k3.csv`](tables/e3_gpu_noise_k3.csv) | 11 | 13 | 1,062 B |
-| [`tables/e3_groups.csv`](tables/e3_groups.csv) | 1,644 | 8 | 127,866 B |
-| [`tables/e3_inventory.csv`](tables/e3_inventory.csv) | 8 | 16 | 1,769 B |
-| [`tables/e3_l31_weights.csv`](tables/e3_l31_weights.csv) | 9 | 23 | 2,961 B |
-| [`tables/e3_localization_summary.csv`](tables/e3_localization_summary.csv) | 54 | 29 | 15,503 B |
-| [`tables/e3_margin_deciles.csv`](tables/e3_margin_deciles.csv) | 570 | 8 | 41,357 B |
-| [`tables/e3_margin_summary.csv`](tables/e3_margin_summary.csv) | 238 | 7 | 16,280 B |
-| [`tables/e3_neuron_overlap.csv`](tables/e3_neuron_overlap.csv) | 162 | 16 | 27,091 B |
-| [`tables/e3_provenance.csv`](tables/e3_provenance.csv) | 120 | 18 | 28,916 B |
-| [`tables/e3_real_vs_random.csv`](tables/e3_real_vs_random.csv) | 11 | 29 | 4,555 B |
-| [`tables/e3_secondary_metrics.csv`](tables/e3_secondary_metrics.csv) | 477 | 28 | 91,388 B |
+| [`tables/e3_groups.csv`](tables/e3_groups.csv) | 1,644 | 8 | 127,964 B |
+| [`tables/e3_inventory.csv`](tables/e3_inventory.csv) | 8 | 16 | 1,787 B |
+| [`tables/e3_l31_weights.csv`](tables/e3_l31_weights.csv) | 9 | 23 | 2,992 B |
+| [`tables/e3_localization_summary.csv`](tables/e3_localization_summary.csv) | 54 | 29 | 15,514 B |
+| [`tables/e3_margin_deciles.csv`](tables/e3_margin_deciles.csv) | 670 | 8 | 50,748 B |
+| [`tables/e3_margin_summary.csv`](tables/e3_margin_summary.csv) | 281 | 7 | 20,208 B |
+| [`tables/e3_neuron_overlap.csv`](tables/e3_neuron_overlap.csv) | 162 | 16 | 27,845 B |
+| [`tables/e3_provenance.csv`](tables/e3_provenance.csv) | 170 | 18 | 39,948 B |
+| [`tables/e3_real_vs_random.csv`](tables/e3_real_vs_random.csv) | 21 | 29 | 8,098 B |
+| [`tables/e3_secondary_metrics.csv`](tables/e3_secondary_metrics.csv) | 477 | 28 | 91,843 B |

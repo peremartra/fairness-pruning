@@ -32,4 +32,4 @@ python analysis/e3/render_e3_report.py \
   --out-dir results/e3
 ```
 
-Last built from Drive: `2026-11-24T18:05:08+00:00` (`89` source files verified).
+Last built from Drive: `2026-12-30T10:32:46+00:00` (`92` source files verified).

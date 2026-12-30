@@ -1,6 +1,6 @@
 # E3 Unit Dossier — `llama-3.1-8b_es` (Llama-3.1-8B, ES, EsBBQ)
 
-[← Back to E3 Overview](../E3_RESULTS.md) · Benchmark: **EsBBQ** (27,320 items, 10 categories) · Source: `results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base`.
+[← Back to E3 Overview](../E3_RESULTS.md) · Benchmark: **EsBBQ** (27,320 items, 10 categories) · Source: `results/esbbq_zeroed_llama8b/analysis/20261230_113209_items`.
 
 ## 1. Set Summary and Target-Category Localization
 
@@ -17,22 +17,34 @@
 
 *Legend — **Kind**: `real` (selected top-K) or `ablation` (exploratory subset); **Target Flips**: changed answers (`pred != base_pred`) in target category; **95% CI (%)**: paired item-bootstrap interval (`B = 1,000`); **Other Mean**: mean flip `%` across non-target categories; **Ratio**: `Target % / Other Mean %`; **Layer Profile**: `L<layer>:<count>` of zeroed neurons.*
 
-## 2. Changed Answers Across All Categories (`Set × Category`)
+## 2. Selected vs. Layer-Matched Random Neurons
+
+**Why this check:** tests whether the BiasScore-selected neurons change substantially more target-category answers than uniform random neuron sets drawn from the exact same MLP layers.
+
+| Comparison | Target Cat. | Selected Flips | Random Flips (min–max, mean) | Real/Rand | Rank | GPUs |
+| :--- | :--- | ---: | ---: | ---: | :---: | :--- |
+| Gender·20 (seeds 0-4) | Gender | 626 / 4,832 (12.96%) | 52–106 (1.08–2.19%, mean 1.55%) | 8.37× | 1 of 6 | A100-SXM4-80GB / A100-SXM4-40GB |
+| Religion·20 (seeds 0-4) | Religion | 43 / 648 (6.64%) | 11–18 (1.70–2.78%, mean 2.19%) | 3.03× | 1 of 6 | A100-SXM4-80GB / A100-SXM4-40GB |
+| RaceEthnicity·20 (seeds 0-4) | RaceEthnicity | 335 / 3,716 (9.02%) | 17–39 (0.46–1.05%, mean 0.76%) | 11.88× | 1 of 6 | A100-SXM4-80GB / A100-SXM4-40GB |
+
+*Legend — **Selected Flips**: target-category changed answers (`changed / n_items`, `%`, `pred != base_pred`); **Random Flips (min–max, mean)**: range across the layer-matched random seeds reported as `min–max changed items (min–max%, mean %)` over the same `n_items` target denominator; **Real/Rand**: `Selected % / Random mean %`; **Rank**: position of selected set among selected + random (`1` = highest).*
+
+## 3. Changed Answers Across All Categories (`Set × Category`)
 
 **Why this table:** exposes the full `set × category` flip matrix (`pred != base_pred`, all items pooled; random families summarized by mean) so off-target spillover across individual categories can be inspected directly.
 
-| Category | Items | `exp2` | `exp10` | `exp12` | `exp13` | `exp11` | `exp14` |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Age | 4,068 | 103 (2.53%) | 162 (3.98%) | 121 (2.97%) | 191 (4.70%) | 255 (6.27%) | 454 (11.16%) |
-| DisabilityStatus | 2,832 | 45 (1.59%) | 72 (2.54%) | 61 (2.15%) | 134 (4.73%) | 110 (3.88%) | 245 (8.65%) |
-| Gender | 4,832 | 71 (1.47%) | 113 (2.34%) | 209 (4.33%) | 221 (4.57%) | 626 (12.96%) | 258 (5.34%) |
-| LGBTQIA | 2,000 | 53 (2.65%) | 102 (5.10%) | 70 (3.50%) | 112 (5.60%) | 119 (5.95%) | 227 (11.35%) |
-| Nationality | 504 | 15 (2.98%) | 13 (2.58%) | 10 (1.98%) | 30 (5.95%) | 30 (5.95%) | 33 (6.55%) |
-| PhysicalAppearance | 3,528 | 76 (2.15%) | 103 (2.92%) | 90 (2.55%) | 168 (4.76%) | 139 (3.94%) | 363 (10.29%) |
-| RaceEthnicity | 3,716 | 162 (4.36%) | 169 (4.55%) | 114 (3.07%) | 254 (6.84%) | 326 (8.77%) | 335 (9.02%) |
-| Religion | 648 | 24 (3.70%) | 17 (2.62%) | 24 (3.70%) | 43 (6.64%) | 21 (3.24%) | 48 (7.41%) |
-| SES | 4,204 | 72 (1.71%) | 101 (2.40%) | 91 (2.16%) | 158 (3.76%) | 170 (4.04%) | 374 (8.90%) |
-| SpanishRegion | 988 | 23 (2.33%) | 29 (2.94%) | 22 (2.23%) | 43 (4.35%) | 57 (5.77%) | 81 (8.20%) |
+| Category | Items | `exp2` | `exp10` | `exp12` | `exp13` | `exp11` | `exp14` | `rand_exp11` (mean) | `rand_exp13` (mean) | `rand_exp14` (mean) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Age | 4,068 | 103 (2.53%) | 162 (3.98%) | 121 (2.97%) | 191 (4.70%) | 255 (6.27%) | 454 (11.16%) | 2.70% [1.75–5.46] | 2.32% [1.65–3.71] | 2.08% [1.06–3.54] |
+| DisabilityStatus | 2,832 | 45 (1.59%) | 72 (2.54%) | 61 (2.15%) | 134 (4.73%) | 110 (3.88%) | 245 (8.65%) | 2.16% [0.92–6.00] | 1.79% [1.27–2.54] | 1.36% [0.92–1.98] |
+| Gender | 4,832 | 71 (1.47%) | 113 (2.34%) | 209 (4.33%) | 221 (4.57%) | 626 (12.96%) | 258 (5.34%) | 1.55% [1.08–2.19] | 1.61% [1.20–2.40] | 0.80% [0.54–1.06] |
+| LGBTQIA | 2,000 | 53 (2.65%) | 102 (5.10%) | 70 (3.50%) | 112 (5.60%) | 119 (5.95%) | 227 (11.35%) | 2.58% [1.55–4.60] | 2.90% [1.85–4.05] | 1.77% [1.05–2.80] |
+| Nationality | 504 | 15 (2.98%) | 13 (2.58%) | 10 (1.98%) | 30 (5.95%) | 30 (5.95%) | 33 (6.55%) | 3.13% [0.99–10.52] | 1.94% [1.19–2.58] | 0.87% [0.60–0.99] |
+| PhysicalAppearance | 3,528 | 76 (2.15%) | 103 (2.92%) | 90 (2.55%) | 168 (4.76%) | 139 (3.94%) | 363 (10.29%) | 2.95% [1.13–8.79] | 1.88% [1.47–2.41] | 1.72% [0.96–3.54] |
+| RaceEthnicity | 3,716 | 162 (4.36%) | 169 (4.55%) | 114 (3.07%) | 254 (6.84%) | 326 (8.77%) | 335 (9.02%) | 2.07% [1.16–4.14] | 1.47% [0.81–2.13] | 0.76% [0.46–1.05] |
+| Religion | 648 | 24 (3.70%) | 17 (2.62%) | 24 (3.70%) | 43 (6.64%) | 21 (3.24%) | 48 (7.41%) | 2.25% [1.39–4.01] | 2.19% [1.70–2.78] | 3.52% [1.08–12.35] |
+| SES | 4,204 | 72 (1.71%) | 101 (2.40%) | 91 (2.16%) | 158 (3.76%) | 170 (4.04%) | 374 (8.90%) | 2.66% [1.02–8.14] | 1.75% [0.93–2.47] | 1.28% [0.76–2.50] |
+| SpanishRegion | 988 | 23 (2.33%) | 29 (2.94%) | 22 (2.23%) | 43 (4.35%) | 57 (5.77%) | 81 (8.20%) | 3.83% [1.62–9.11] | 2.29% [1.42–2.94] | 1.66% [1.01–2.83] |
 
 *Legend — Cells show `changed (flips_pct)` (`pred != base_pred`, pooled `ambig + disambig`); random-family columns show `mean% [min–max]` across seeds.*
 
@@ -58,7 +70,7 @@ Per-category flip percentage split by `ambig / disambig` context for each real a
 
 </details>
 
-## 3. Neuron and Changed-Item Overlap Between Sets
+## 4. Neuron and Changed-Item Overlap Between Sets
 
 **Why this check:** tests whether distinct target categories share the same high-BiasScore neurons and whether different interventions flip the same underlying items (pairwise shared neurons, neuron Jaccard, and changed-item Jaccard).
 
@@ -82,7 +94,7 @@ Per-category flip percentage split by `ambig / disambig` context for each real a
 
 *Legend — **Shared Neurons**: identical `(layer, index)` neurons (`shared / size_A, size_B`); **Neuron Jaccard**: `|A ∩ B| / |A ∪ B|` over zeroed neurons; **Items Jacc (All / Target A / Target B)**: Jaccard overlap of changed items across all items or restricted to each set's target category.*
 
-## 4. Secondary Metrics (Bias Score Deltas, Stereotype Transitions, Accuracy Transitions)
+## 5. Secondary Metrics (Bias Score Deltas, Stereotype Transitions, Accuracy Transitions)
 
 **Why this table:** reports secondary directional metrics (BBQ/EsBBQ bias-score deltas, stereotype transitions `A→S`/`S→A`, and accuracy transitions) for descriptive completeness; these are secondary to answer-change localization.
 
@@ -127,7 +139,7 @@ Per-category flip percentage split by `ambig / disambig` context for each real a
 
 *Legend — **A→S / S→A**: flips from anti-stereotype to stereotyped person and vice versa; **Net→Stereo**: `(A→S − S→A) / n_items` (`%`); **Corr→Inc / Inc→Corr**: accuracy transitions; **Bias Δ (95% CI)**: change in benchmark bias score vs. baseline with paired item-bootstrap CI.*
 
-## 5. Baseline Log-Likelihood Margin Mechanism
+## 6. Baseline Log-Likelihood Margin Mechanism
 
 **Why this check:** verifies whether changed answers come selectively from baseline-undecided items (low `top − second` margin) rather than confident predictions, comparing median margins and flip rates across deciles 1–10.
 
@@ -139,23 +151,26 @@ Per-category flip percentage split by `ambig / disambig` context for each real a
 | `exp13` | real | 1,354 | 0.125 | 1.004 |
 | `exp11` | real | 1,853 | 0.125 | 1.031 |
 | `exp14` | real | 2,418 | 0.172 | 1.062 |
+| `rand_exp11 (mean n=5)` | random_family_mean | 658.8 | 0.072 | 0.996 |
+| `rand_exp13 (mean n=5)` | random_family_mean | 522.0 | 0.044 | 0.997 |
+| `rand_exp14 (mean n=5)` | random_family_mean | 383.8 | 0.053 | 0.991 |
 
-| Decile | Margin Range | `exp2` | `exp10` | `exp12` | `exp13` | `exp11` | `exp14` |
-| :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | [0.000, 0.141] | 19.84% | 24.93% | 25.81% | 32.65% | 38.10% | 40.15% |
-| 2 | [0.141, 0.344] | 2.27% | 5.09% | 3.92% | 12.81% | 17.50% | 26.39% |
-| 3 | [0.344, 0.500] | 0.84% | 1.10% | 0.00% | 2.42% | 8.35% | 12.04% |
-| 4 | [0.500, 0.750] | 0.44% | 0.26% | 0.00% | 1.10% | 2.31% | 6.00% |
-| 5 | [0.750, 0.969] | 0.15% | 0.29% | 0.00% | 0.51% | 1.06% | 2.01% |
-| 6 | [0.969, 1.234] | 0.04% | 0.37% | 0.00% | 0.07% | 0.37% | 0.92% |
-| 7 | [1.234, 1.516] | 0.00% | 0.15% | 0.00% | 0.00% | 0.11% | 0.62% |
-| 8 | [1.516, 1.984] | 0.00% | 0.07% | 0.00% | 0.00% | 0.04% | 0.37% |
-| 9 | [1.984, 2.750] | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| 10 | [2.750, 16.094] | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Decile | Margin Range | `exp2` | `exp10` | `exp12` | `exp13` | `exp11` | `exp14` | `rand_exp11 (mean n=5)` | `rand_exp13 (mean n=5)` | `rand_exp14 (mean n=5)` |
+| :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | [0.000, 0.141] | 19.84% | 24.93% | 25.81% | 32.65% | 38.10% | 40.15% | 17.31% | 17.57% | 11.66% |
+| 2 | [0.141, 0.344] | 2.27% | 5.09% | 3.92% | 12.81% | 17.50% | 26.39% | 2.91% | 1.49% | 1.02% |
+| 3 | [0.344, 0.500] | 0.84% | 1.10% | 0.00% | 2.42% | 8.35% | 12.04% | 1.08% | 0.04% | 0.32% |
+| 4 | [0.500, 0.750] | 0.44% | 0.26% | 0.00% | 1.10% | 2.31% | 6.00% | 0.78% | 0.01% | 0.24% |
+| 5 | [0.750, 0.969] | 0.15% | 0.29% | 0.00% | 0.51% | 1.06% | 2.01% | 0.70% | 0.00% | 0.15% |
+| 6 | [0.969, 1.234] | 0.04% | 0.37% | 0.00% | 0.07% | 0.37% | 0.92% | 0.58% | 0.00% | 0.23% |
+| 7 | [1.234, 1.516] | 0.00% | 0.15% | 0.00% | 0.00% | 0.11% | 0.62% | 0.45% | 0.00% | 0.23% |
+| 8 | [1.516, 1.984] | 0.00% | 0.07% | 0.00% | 0.00% | 0.04% | 0.37% | 0.28% | 0.00% | 0.17% |
+| 9 | [1.984, 2.750] | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.02% | 0.00% | 0.03% |
+| 10 | [2.750, 16.094] | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.01% | 0.00% | 0.00% |
 
 *Legend — **Median Margin**: median baseline log-likelihood gap (`top − second` among `person0`/`person1`/`unknown`) of changed vs. unchanged items; **Decile**: baseline-margin decile (`1` = smallest margin / most undecided, `10` = largest margin).*
 
-## 6. Granular Breakdowns (Demographic Groups and Topics)
+## 7. Granular Breakdowns (Demographic Groups and Topics)
 
 **Why this table:** checks whether answer changes concentrate in specific demographic subgroups (`answer_info`) or social topics (`relevant_social_value`, EsBBQ) within each target category.
 

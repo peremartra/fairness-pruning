@@ -1,0 +1,72 @@
+# E3 Non-Contrastive Activation & Weight-Magnitude Controls
+
+Generated `2026-12-30T11:32:21` from 5 canonical NVIDIA A100 Vertex AI runs (`lm-eval==0.4.9.2`, `bfloat16`, `batch_size=16`, 0-shot, `log_samples=True`, whole-neuron zeroing).
+
+## Objective
+
+Separate the causal localization effect of contrastive differential activation (`BiasScore`, canonical selected set `S`) from two layer-matched non-contrastive baselines using the exact layer profile `{k_l}` of `S`:
+1. **Non-contrastive Top-Activation (`top_act_layer_matched` & `top_act_excl_layer_matched`):** `ActScore(l, i) = (1/N) * sum_n (|mu_1| + |mu_2|) / 2` over the exact same token-symmetric prompt pairs, both unrestricted and excluding `S`.
+2. **Weight-Magnitude-Matched (`weight_matched_layer_matched`):** 1-to-1 nearest-neighbor match (without replacement, excluding `S`) within each layer `l` on peak-to-peak input weight magnitude `PPM(l, i) = (max(g_i) + |min(g_i)|) + (max(u_i) + |min(u_i)|)` (Appendix C.5 / `L-093`).
+
+## 1. Comparative Results Summary
+
+| unit             | set                     |   target_flips_pct |   disambig_flips_pct |   other_mean_flips_pct |   specificity_ratio |   real_over_ctrl_ratio |   all_items_flips_pct |   decile1_flips_pct |   decile5_flips_pct |   n_shared_with_S |   jaccard_with_S |   weight_pct_median |
+|:-----------------|:------------------------|-------------------:|---------------------:|-----------------------:|--------------------:|-----------------------:|----------------------:|--------------------:|--------------------:|------------------:|-----------------:|--------------------:|
+| llama-3.1-8b_en  | real_gender20           |              24.00 |                14.70 |                   6.28 |                3.82 |                   1.00 |                  9.05 |               37.28 |                5.80 |                20 |             1.00 |               81.46 |
+| llama-3.1-8b_en  | top_act_gender20        |              24.47 |                16.82 |                  18.09 |                1.35 |                   0.98 |                 22.24 |               49.16 |               23.15 |                 1 |             0.03 |               98.95 |
+| llama-3.1-8b_en  | top_act_excl_gender20   |              15.60 |                10.72 |                  17.41 |                0.90 |                   1.54 |                 19.69 |               48.09 |               19.11 |                 0 |             0.00 |               98.95 |
+| llama-3.1-8b_en  | weight_matched_gender20 |               1.36 |                 0.78 |                   1.45 |                0.94 |                  17.68 |                  1.60 |               14.27 |                0.21 |                 0 |             0.00 |               81.42 |
+| salamandra-7b_en | real_gender20           |              16.36 |                 8.43 |                   4.31 |                3.79 |                   1.00 |                  6.60 |               34.74 |                0.44 |                20 |             1.00 |               90.23 |
+| salamandra-7b_en | top_act_gender20        |              11.71 |                 7.83 |                  14.28 |                0.82 |                   1.40 |                 14.39 |               45.18 |               12.12 |                 1 |             0.03 |               99.90 |
+| salamandra-7b_en | top_act_excl_gender20   |              13.06 |                 7.97 |                  14.70 |                0.89 |                   1.25 |                 15.00 |               46.38 |               12.72 |                 0 |             0.00 |               99.90 |
+| salamandra-7b_en | weight_matched_gender20 |               0.83 |                 0.56 |                   1.34 |                0.62 |                  19.74 |                  1.25 |               12.48 |                0.00 |                 0 |             0.00 |               90.19 |
+| qwen3-4b-base_en | real_gender20           |               7.00 |                 3.28 |                   7.48 |                0.94 |                   1.00 |                  7.44 |               41.01 |                0.48 |                20 |             1.00 |               85.43 |
+| qwen3-4b-base_en | top_act_gender20        |               7.23 |                 3.21 |                   7.74 |                0.93 |                   0.97 |                  8.07 |               41.73 |                0.91 |                13 |             0.48 |               95.71 |
+| qwen3-4b-base_en | top_act_excl_gender20   |               6.28 |                 2.33 |                   7.20 |                0.87 |                   1.12 |                  8.56 |               41.04 |                2.63 |                 0 |             0.00 |               68.74 |
+| qwen3-4b-base_en | weight_matched_gender20 |               1.25 |                 0.49 |                   1.34 |                0.93 |                   5.59 |                  1.47 |               14.58 |                0.00 |                 0 |             0.00 |               85.41 |
+| llama-3.2-3b_en  | real_gender20           |               8.89 |                 6.63 |                   4.17 |                2.13 |                   1.00 |                  4.98 |               32.56 |                0.15 |                20 |             1.00 |               85.81 |
+| llama-3.2-3b_en  | top_act_gender20        |              19.80 |                18.27 |                  20.90 |                0.95 |                   0.45 |                 22.83 |               47.38 |               24.98 |                 1 |             0.03 |               99.65 |
+| llama-3.2-3b_en  | top_act_excl_gender20   |              19.73 |                18.27 |                  20.94 |                0.94 |                   0.45 |                 22.91 |               47.35 |               24.88 |                 0 |             0.00 |               99.72 |
+| llama-3.2-3b_en  | weight_matched_gender20 |               1.57 |                 1.34 |                   1.68 |                0.93 |                   5.66 |                  1.83 |               17.11 |                0.05 |                 0 |             0.00 |               85.78 |
+| salamandra-7b_es | exp10                   |              20.34 |                16.47 |                   4.21 |                4.83 |                   1.00 |                  7.50 |               32.21 |                3.77 |                 5 |             1.00 |               97.31 |
+| salamandra-7b_es | top_act_gender5         |               1.41 |                 0.96 |                   1.94 |                0.73 |                  14.46 |                  1.95 |               17.97 |                0.00 |                 0 |             0.00 |               99.95 |
+| salamandra-7b_es | top_act_excl_gender5    |               1.41 |                 0.96 |                   1.94 |                0.73 |                  14.46 |                  1.95 |               17.97 |                0.00 |                 0 |             0.00 |               99.95 |
+| salamandra-7b_es | weight_matched_gender5  |               0.43 |                 0.30 |                   0.88 |                0.49 |                  46.81 |                  0.83 |                8.13 |                0.00 |                 0 |             0.00 |               97.30 |
+
+## 2. Neuron Overlap & Weight-Percentile Parity
+
+| unit             | control_set             |   n_shared |   overlap_pct |   jaccard | shared_neurons                                                                                                |   selected_weight_pct_median |   control_weight_pct_median |   weight_pct_median_diff_pp |
+|:-----------------|:------------------------|-----------:|--------------:|----------:|:--------------------------------------------------------------------------------------------------------------|-----------------------------:|----------------------------:|----------------------------:|
+| llama-3.1-8b_en  | top_act_gender20        |          1 |             5 |    0.0256 | L31:2951                                                                                                      |                        81.46 |                       98.95 |                       17.49 |
+| llama-3.1-8b_en  | top_act_excl_gender20   |          0 |             0 |    0      |                                                                                                               |                        81.46 |                       98.95 |                       17.49 |
+| llama-3.1-8b_en  | weight_matched_gender20 |          0 |             0 |    0      |                                                                                                               |                        81.46 |                       81.42 |                        0.04 |
+| salamandra-7b_en | top_act_gender20        |          1 |             5 |    0.0256 | L31:10813                                                                                                     |                        90.23 |                       99.9  |                        9.67 |
+| salamandra-7b_en | top_act_excl_gender20   |          0 |             0 |    0      |                                                                                                               |                        90.23 |                       99.9  |                        9.67 |
+| salamandra-7b_en | weight_matched_gender20 |          0 |             0 |    0      |                                                                                                               |                        90.23 |                       90.19 |                        0.04 |
+| qwen3-4b-base_en | top_act_gender20        |         13 |            65 |    0.4815 | L35:6, L35:16, L35:36, L35:37, L35:57, L35:76, L35:188, L35:235, L35:248, L35:284, L35:363, L35:935, L35:3421 |                        85.43 |                       95.71 |                       10.29 |
+| qwen3-4b-base_en | top_act_excl_gender20   |          0 |             0 |    0      |                                                                                                               |                        85.43 |                       68.74 |                       16.69 |
+| qwen3-4b-base_en | weight_matched_gender20 |          0 |             0 |    0      |                                                                                                               |                        85.43 |                       85.41 |                        0.02 |
+| llama-3.2-3b_en  | top_act_gender20        |          1 |             5 |    0.0256 | L27:672                                                                                                       |                        85.81 |                       99.65 |                       13.84 |
+| llama-3.2-3b_en  | top_act_excl_gender20   |          0 |             0 |    0      |                                                                                                               |                        85.81 |                       99.72 |                       13.91 |
+| llama-3.2-3b_en  | weight_matched_gender20 |          0 |             0 |    0      |                                                                                                               |                        85.81 |                       85.78 |                        0.03 |
+| salamandra-7b_es | top_act_gender5         |          0 |             0 |    0      |                                                                                                               |                        97.31 |                       99.95 |                        2.63 |
+| salamandra-7b_es | top_act_excl_gender5    |          0 |             0 |    0      |                                                                                                               |                        97.31 |                       99.95 |                        2.63 |
+| salamandra-7b_es | weight_matched_gender5  |          0 |             0 |    0      |                                                                                                               |                        97.31 |                       97.3  |                        0.01 |
+
+## 3. Key Findings
+
+- **Static input-weight magnitude is ruled out across 5/5 units (`5.59×`–`46.81×`):** With median input-weight percentile parity `< 0.05 pp`, `weight_matched` collapses to random-control flip rates (`0.43%`–`1.57%`) with no category specificity (`T/O = 0.49×`–`0.94×`).
+- **Non-contrastive top-activation (`top_act_excl`) produces indiscriminate benchmark-wide disruption (`T/O < 1.0` in 5/5 units):** Every `top_act_excl` set has `Target / Other Mean` between `0.73×` and `0.94×` and inflicts severe confident-item (`D5`) disruption (up to `24.88%` in `Llama-3.2-3B` and `19.11%` in `Llama-3.1-8B`), whereas contrastive `BiasScore` concentrates flips on the target category (`T/O = 2.13×`–`4.83×` across the 4 category-specific models) with minimal `D5` disruption.
+- **Mechanistic explanation of `Qwen3-4B-Base`:** Overlap `|S ∩ S_top_act|` is `0%`–`5%` (`0/5` or `1/20`) in all 4 category-specific models, vs. `65%` (`13/20`, `Jaccard = 0.48`, all in `L35`) in `Qwen3-4B-Base` (`Real / top_act = 0.97×`, `T/O = 0.94×`).
+- **Single-neuron sensitivity in `Llama-3.1-8B` EN:** Removing the sole overlapping neuron (`L31:2951`) from `top_act` drops `Gender_identity` flips by `-8.87 pp` (`24.47%` → `15.60%`) and collapses specificity from `1.35×` to `0.90×`.
+
+## 4. Methodological Notes
+
+- **Hardware parity:** All 15 magnitude/activation control runs executed on `NVIDIA A100-SXM4-40GB`, compared against canonical `A100-SXM4-40GB` / `A100-SXM4-80GB` baselines and selected sets (same A100 40/80GB hardware family convention as `results/e3/`).
+- **Bootstrap CIs for `S`:** The `real_selected` rows in `e3_magnitude_controls_summary.csv` compute their own paired bootstrap (`B=1,000`) for side-by-side comparison; for canonical paper tables, use the `S` confidence intervals from `results/e3/tables/e3_localization_summary.csv`.
+
+## 5. Files
+
+- `tables/e3_magnitude_controls_summary.csv`
+- `tables/e3_magnitude_controls_overlap.csv`
+- `tables/inputs_manifest.json`

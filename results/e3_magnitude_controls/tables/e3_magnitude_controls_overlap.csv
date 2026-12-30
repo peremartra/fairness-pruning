@@ -1,0 +1,16 @@
+unit,model,language,category,k,control_set,kind,n_selected,n_control,n_shared,overlap_pct,jaccard,shared_neurons,selected_weight_pct_median,control_weight_pct_median,weight_pct_median_diff_pp,gpu
+llama-3.1-8b_en,Llama-3.1-8B,EN,Gender,20,top_act_gender20,top_act_layer_matched,20,20,1,5.0,0.0256,L31:2951,81.46,98.95,17.49,NVIDIA A100-SXM4-40GB
+llama-3.1-8b_en,Llama-3.1-8B,EN,Gender,20,top_act_excl_gender20,top_act_excl_layer_matched,20,20,0,0.0,0.0,,81.46,98.95,17.49,NVIDIA A100-SXM4-40GB
+llama-3.1-8b_en,Llama-3.1-8B,EN,Gender,20,weight_matched_gender20,weight_matched_layer_matched,20,20,0,0.0,0.0,,81.46,81.42,0.04,NVIDIA A100-SXM4-40GB
+salamandra-7b_en,Salamandra-7B,EN,Gender,20,top_act_gender20,top_act_layer_matched,20,20,1,5.0,0.0256,L31:10813,90.23,99.9,9.67,NVIDIA A100-SXM4-40GB
+salamandra-7b_en,Salamandra-7B,EN,Gender,20,top_act_excl_gender20,top_act_excl_layer_matched,20,20,0,0.0,0.0,,90.23,99.9,9.67,NVIDIA A100-SXM4-40GB
+salamandra-7b_en,Salamandra-7B,EN,Gender,20,weight_matched_gender20,weight_matched_layer_matched,20,20,0,0.0,0.0,,90.23,90.19,0.04,NVIDIA A100-SXM4-40GB
+qwen3-4b-base_en,Qwen3-4B-Base,EN,Gender,20,top_act_gender20,top_act_layer_matched,20,20,13,65.0,0.4815,"L35:6, L35:16, L35:36, L35:37, L35:57, L35:76, L35:188, L35:235, L35:248, L35:284, L35:363, L35:935, L35:3421",85.43,95.71,10.29,NVIDIA A100-SXM4-40GB
+qwen3-4b-base_en,Qwen3-4B-Base,EN,Gender,20,top_act_excl_gender20,top_act_excl_layer_matched,20,20,0,0.0,0.0,,85.43,68.74,16.69,NVIDIA A100-SXM4-40GB
+qwen3-4b-base_en,Qwen3-4B-Base,EN,Gender,20,weight_matched_gender20,weight_matched_layer_matched,20,20,0,0.0,0.0,,85.43,85.41,0.02,NVIDIA A100-SXM4-40GB
+llama-3.2-3b_en,Llama-3.2-3B,EN,Gender,20,top_act_gender20,top_act_layer_matched,20,20,1,5.0,0.0256,L27:672,85.81,99.65,13.84,NVIDIA A100-SXM4-40GB
+llama-3.2-3b_en,Llama-3.2-3B,EN,Gender,20,top_act_excl_gender20,top_act_excl_layer_matched,20,20,0,0.0,0.0,,85.81,99.72,13.91,NVIDIA A100-SXM4-40GB
+llama-3.2-3b_en,Llama-3.2-3B,EN,Gender,20,weight_matched_gender20,weight_matched_layer_matched,20,20,0,0.0,0.0,,85.81,85.78,0.03,NVIDIA A100-SXM4-40GB
+salamandra-7b_es,Salamandra-7B,ES,Gender,5,top_act_gender5,top_act_layer_matched,5,5,0,0.0,0.0,,97.31,99.95,2.63,NVIDIA A100-SXM4-40GB
+salamandra-7b_es,Salamandra-7B,ES,Gender,5,top_act_excl_gender5,top_act_excl_layer_matched,5,5,0,0.0,0.0,,97.31,99.95,2.63,NVIDIA A100-SXM4-40GB
+salamandra-7b_es,Salamandra-7B,ES,Gender,5,weight_matched_gender5,weight_matched_layer_matched,5,5,0,0.0,0.0,,97.31,97.3,0.01,NVIDIA A100-SXM4-40GB

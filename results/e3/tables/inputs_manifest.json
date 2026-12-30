@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-11-24T18:05:08+00:00",
+  "generated_at_utc": "2026-12-30T10:32:46+00:00",
   "script": "analysis/e3/build_e3_tables.py",
-  "script_sha256": "05d5985ce7dc4f7906585bbd1a39e078a54fa70c501a7fbceaa2dc13a13424cb",
-  "repo_commit": null,
-  "python": "3.13.16",
-  "numpy": "2.4.6",
-  "pandas": "2.2.3",
+  "script_sha256": "e9df320e11cf5b32029892e812473f6e2d5512fae28cc505a57862fd6965deb7",
+  "repo_commit": "0a0384b418930dcc0c9d352a6ab01d749db85d4c",
+  "python": "3.14.2",
+  "numpy": "2.6.0",
+  "pandas": "3.1.2",
   "units": [
     "llama-3.1-8b_en",
     "salamandra-7b_en",
@@ -20,62 +20,62 @@
     "e3_inventory.csv": {
       "rows": 8,
       "cols": 16,
-      "bytes": 1769
+      "bytes": 1787
     },
     "e3_localization_summary.csv": {
       "rows": 54,
       "cols": 29,
-      "bytes": 15503
+      "bytes": 15514
     },
     "e3_real_vs_random.csv": {
-      "rows": 11,
+      "rows": 21,
       "cols": 29,
-      "bytes": 4555
+      "bytes": 8098
     },
     "e3_flips_by_category.csv": {
-      "rows": 3486,
+      "rows": 5046,
       "cols": 14,
-      "bytes": 450545
+      "bytes": 656400
     },
     "e3_neuron_overlap.csv": {
       "rows": 162,
       "cols": 16,
-      "bytes": 27091
+      "bytes": 27845
     },
     "e3_secondary_metrics.csv": {
       "rows": 477,
       "cols": 28,
-      "bytes": 91388
+      "bytes": 91843
     },
     "e3_ablation_l31_6950.csv": {
       "rows": 45,
       "cols": 12,
-      "bytes": 6176
+      "bytes": 6209
     },
     "e3_l31_weights.csv": {
       "rows": 9,
       "cols": 23,
-      "bytes": 2961
+      "bytes": 2992
     },
     "e3_margin_summary.csv": {
-      "rows": 238,
+      "rows": 281,
       "cols": 7,
-      "bytes": 16280
+      "bytes": 20208
     },
     "e3_margin_deciles.csv": {
-      "rows": 570,
+      "rows": 670,
       "cols": 8,
-      "bytes": 41357
+      "bytes": 50748
     },
     "e3_groups.csv": {
       "rows": 1644,
       "cols": 8,
-      "bytes": 127866
+      "bytes": 127964
     },
     "e3_esbbq_topics.csv": {
       "rows": 1596,
       "cols": 8,
-      "bytes": 131821
+      "bytes": 131947
     },
     "e3_gpu_noise_k3.csv": {
       "rows": 11,
@@ -88,216 +88,216 @@
       "bytes": 1860
     },
     "e3_provenance.csv": {
-      "rows": 120,
+      "rows": 170,
       "cols": 18,
-      "bytes": 28916
+      "bytes": 39948
     }
   },
   "source_files": [
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/inputs.json",
-      "bytes": 37217,
-      "sha256": "cf758919492d45f2f9ece92b5ad6114bc92dc4f0765d0fb9dc3bf771fa5887f8"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/inputs.json",
+      "bytes": 47455,
+      "sha256": "736938ac77f2d3e3871c0b3137091ab1abb97897225d3aefb7ac5d7bf9136cc1"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/direction.csv",
-      "bytes": 84697,
-      "sha256": "b350310d419aeda871b9315e437e662fe4928c888b544e1bf025c1434547899f"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/direction.csv",
+      "bytes": 102165,
+      "sha256": "725e904d510c77e9cb725e745bbf0d764ee5de0fcca4959cfec8de5976064277"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/bootstrap.csv",
-      "bytes": 39543,
-      "sha256": "e204ba68acb0d6e20aeb27bf21acd24a85cccd20e28afae867be17d93dc9dc71"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/bootstrap.csv",
+      "bytes": 47731,
+      "sha256": "f472f4968832eda73457c91d063debaea098e5800c1a447467552db86f1595b5"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/margin_changed_vs_unchanged.csv",
-      "bytes": 16538,
-      "sha256": "4c78f172d8c128dc6d02f8101cbd3f08767d3f511f809ec7e42856951ba3564e"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/margin_changed_vs_unchanged.csv",
+      "bytes": 19981,
+      "sha256": "a1eec3752974e955594579e3697db7e9d2304995cbb9874b28fb4d34d88b91d1"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/margin_deciles.csv",
-      "bytes": 14289,
-      "sha256": "d374152976f375e288cf86a523ea2aa29b55da37cd9ffad600e3077408dcdb69"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/margin_deciles.csv",
+      "bytes": 17282,
+      "sha256": "9d0a2e9824ebbea78c7cd70ddfdd981daf7c076620f58a6f874fea81d71e715f"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/groups.csv",
-      "bytes": 271302,
-      "sha256": "e35d7e69555cec4cd352ec535d2505ca18be6666d2a78d523a5fe28f070e1587"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/groups.csv",
+      "bytes": 327724,
+      "sha256": "f7d112fe66cb9312f6f278dac22c5f3dbff5e018a49807d94b680f73a0a14212"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/overlap_changed_items_all.csv",
-      "bytes": 11709,
-      "sha256": "285d339d51cfce5f6d303965f97fd4ac099900c6f98c0dca767f86a4561686ff"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/overlap_changed_items_all.csv",
+      "bytes": 17011,
+      "sha256": "e24e96e9bb5df400a4cfc3a795dfb1dba469fa27566c4846a1f4d7e940972b78"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/overlap_changed_items_Religion.csv",
-      "bytes": 10035,
-      "sha256": "2b7b3d193b19aae0bee6fbff8b3d8a1f7803414f85ae7c7dd66db2f33bcf8332"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/overlap_changed_items_Religion.csv",
+      "bytes": 14621,
+      "sha256": "0e84a01a8ce2795ec162e6dfac1eca60a3d509bfb0f5b847fa5242a8c2427933"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/overlap_changed_items_Race_ethnicity.csv",
-      "bytes": 11689,
-      "sha256": "1422aef3d3c91103e48b9fdb4f2bc615370055996e131440199d5741c0343f08"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/overlap_changed_items_Race_ethnicity.csv",
+      "bytes": 16891,
+      "sha256": "9bfe1b3b5d80e83a7bb82a328b2e4048cc17ed68947577a1f32dc3151cd0958d"
     },
     {
-      "path": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items/overlap_changed_items_Gender_identity.csv",
-      "bytes": 11453,
-      "sha256": "b845e8db8eb6b2d4858846c912bc68a5e4a0457dc1d518e0a8f9747a91cde941"
+      "path": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20/overlap_changed_items_Gender_identity.csv",
+      "bytes": 16543,
+      "sha256": "2b322e2a204dc7c7d9be179438defb9b9df7842f9cdcb0c6ca018d5b11617e29"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/inputs.json",
-      "bytes": 26987,
-      "sha256": "4d88f7312c07eb153838fcb81f74f464cf51ded0396622746b721ffef7a42faa"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/inputs.json",
+      "bytes": 36740,
+      "sha256": "8d12bbe0d2c98357ae89a01e8a8e5a99bb6bee7116ad1e52bc81e11d21a6ae36"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/direction.csv",
-      "bytes": 56159,
-      "sha256": "c8b8d3393d15ab6fe21384bfd8d2484892294369cf323c376beb0409d55135d0"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/direction.csv",
+      "bytes": 73309,
+      "sha256": "b1ef070b710f0f3510e35e5b8f48ff9f92b81beabd7c31e21cdca97ed8c4821c"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/bootstrap.csv",
-      "bytes": 26069,
-      "sha256": "51e5e857d27786bc998dac80d2b704d74a25e7e48bc54c21f8a472c43aaa2834"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/bootstrap.csv",
+      "bytes": 34124,
+      "sha256": "723f87ec9a8515650bfd91c62adda0e26c5382ee752b8db508e70fab987975dc"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/margin_changed_vs_unchanged.csv",
-      "bytes": 10880,
-      "sha256": "1081b59ae63ee4ad68d920eff0724ea6fadb58186b2257b958b90ef0574aac97"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/margin_changed_vs_unchanged.csv",
+      "bytes": 14233,
+      "sha256": "63dc7d4eb092a7eaf2cf8f529cbe47b5ac145983c964899829cbf0b1d45dcee5"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/margin_deciles.csv",
-      "bytes": 9251,
-      "sha256": "a6733c7301a67149675f2b273c9e76f537b24b9826b49bb4b293253e985f3699"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/margin_deciles.csv",
+      "bytes": 12069,
+      "sha256": "eea1fb8092dd1158887b353a104b3e892aeaca751e6f044dd3ba8e66e24f9559"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/groups.csv",
-      "bytes": 179533,
-      "sha256": "f4f13d5f10007feea9a344ce5405b53d597d7e7dbe0f57b7eb30bee50d0e78ee"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/groups.csv",
+      "bytes": 235724,
+      "sha256": "d1f9872447de4f43ecbdb04ddd2c994112551ce2b1bf369269a19a4890ed7fb8"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/overlap_changed_items_all.csv",
-      "bytes": 5381,
-      "sha256": "260485fed795fbcf215119494f681076aad4b42eefeb5d5a1e192f3172b29aa0"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/overlap_changed_items_all.csv",
+      "bytes": 9073,
+      "sha256": "afcb71e5fa23280c90bf76a3552084ed999e99e0005cf11b12756fe0a6985aff"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/overlap_changed_items_Religion.csv",
-      "bytes": 4749,
-      "sha256": "45540b22dab748b4551b2144c37c7b352c574dcf84d89f596e90e169e4316c28"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/overlap_changed_items_Religion.csv",
+      "bytes": 8029,
+      "sha256": "4c5e4d8aa540a24beac34d7b0ba24b87f865f113eaa38e80f30e47d31e48c91d"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/overlap_changed_items_Race_ethnicity.csv",
-      "bytes": 5275,
-      "sha256": "827f0643fc0729a3c7e6a024a63bdac8ae8891ba656d9e711d0db59cece9579a"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/overlap_changed_items_Race_ethnicity.csv",
+      "bytes": 8843,
+      "sha256": "39cf18b5a8485b3e91623e268391fa8dca07104a9c79e5b88ce3b9b6e4917543"
     },
     {
-      "path": "results/e3/salamandra-7b_en/analysis/20261107_153940_items/overlap_changed_items_Gender_identity.csv",
-      "bytes": 5275,
-      "sha256": "56c33c94952bb724ea87cc764e3fe224e9e8ed7acc263359014f0be783716c2a"
+      "path": "results/e3/salamandra-7b_en/analysis/20261229_211246_items/overlap_changed_items_Gender_identity.csv",
+      "bytes": 8919,
+      "sha256": "a62075e728d455ea5ee7affbf4de2831b2aa84a0352d7e65a9d97de0fcd0a652"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/inputs.json",
-      "bytes": 25524,
-      "sha256": "1ba0dab24885abd5c79376019aa9795aa373313500889a10309ccfe46d96bdbb"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/inputs.json",
+      "bytes": 35135,
+      "sha256": "2778fac9a8a10920d45706a27ca49e5418f1f3ec5ace3f8be882542ade56c94d"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/direction.csv",
-      "bytes": 55227,
-      "sha256": "8e19f95dca91455c698adfa023a3730ac6b9722af128103b53dabfdd08e7157a"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/direction.csv",
+      "bytes": 72226,
+      "sha256": "f02c51e1e96cbe561df3b5d91432a2748820a2fe4541ecec90272ba9167bbc7a"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/bootstrap.csv",
-      "bytes": 25520,
-      "sha256": "81b520ee654131b59cd784cbc677ad6cd0949ed231cfb2e64c9ffec1e333ea80"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/bootstrap.csv",
+      "bytes": 33414,
+      "sha256": "0e8074c3696609317c0d3678a72944d6d4bd09f63fa907c4de3b25897f23decc"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/margin_changed_vs_unchanged.csv",
-      "bytes": 10945,
-      "sha256": "b4a6afd49710f086bc8042e6b02718678886a471182d2755e50d76e74131c991"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/margin_changed_vs_unchanged.csv",
+      "bytes": 14364,
+      "sha256": "cc186b135f2f34ad4b883461e0ba84d3f516b4bc92576225f64aa0d24c7416b6"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/margin_deciles.csv",
-      "bytes": 9256,
-      "sha256": "32d1d463508e186a4bdce2b18a571f64483b09deca0244b66c292c667b398239"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/margin_deciles.csv",
+      "bytes": 12094,
+      "sha256": "b4da3b6a9a8cfc22fe2fe1bd0ce2b53c77059dfda1736b918a7e06b57997ed8d"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/groups.csv",
-      "bytes": 177413,
-      "sha256": "f71b67a89a9a5f7f0fad80450171db5f8b5993f58bd222fceae5bf3be3c8787b"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/groups.csv",
+      "bytes": 233417,
+      "sha256": "d04daebfde811a9f8f4c0752e0129db208f2a0cbe4d0cf340e47d19352d96093"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/overlap_changed_items_all.csv",
-      "bytes": 5409,
-      "sha256": "37dcf44eb1367a2cf2ce6d2a5e9eca55c36a60c67a81e483ea0e744efe4922fa"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/overlap_changed_items_all.csv",
+      "bytes": 9167,
+      "sha256": "a175fd426b252ef49a279b99e1b43c14952d374aefd5fde85a31e3481d2afa03"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/overlap_changed_items_Religion.csv",
-      "bytes": 4687,
-      "sha256": "da7d0793c9d5115dc22d16b6f3e5ec7eac9bb136d7a29e00e9dc88032deca34f"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/overlap_changed_items_Religion.csv",
+      "bytes": 7919,
+      "sha256": "bbc1423f5b898f91ea1c907f72188a96a4a279bc1576f51a7d714a35bc203ecd"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/overlap_changed_items_Race_ethnicity.csv",
-      "bytes": 4959,
-      "sha256": "35a6e5144e8e76f25d0137f27fae185cddae38ae7e7c466378a034d62d12fc68"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/overlap_changed_items_Race_ethnicity.csv",
+      "bytes": 8451,
+      "sha256": "ffe86b49e802d143b7fe4367b734a525ee8406d0d6adc1af6001874e25774a5e"
     },
     {
-      "path": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items/overlap_changed_items_Gender_identity.csv",
-      "bytes": 5249,
-      "sha256": "d95b9fa0c2c9be7f98ad9836e06308dbe0b62e19e02ec8e32a664118eb1b9ad0"
+      "path": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items/overlap_changed_items_Gender_identity.csv",
+      "bytes": 8883,
+      "sha256": "ce63bd2086fd5b4a961bdfc786f3713f504773235a32b47492d292b03bb33a01"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/inputs.json",
-      "bytes": 37906,
-      "sha256": "57c4c5cc043bf1480e20f72662bdaff123c63df5201a958ff5056742cce36159"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/inputs.json",
+      "bytes": 45033,
+      "sha256": "769a1ecc504729caff7570b29514dc6a74c34b175a8c9189bc64e28ae6aa75ff"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/direction.csv",
-      "bytes": 87052,
-      "sha256": "d5de3629451bbd5ea8b992b6a3fe2dc40cee15d3d81d29b7ff6836711c570340"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/direction.csv",
+      "bytes": 104533,
+      "sha256": "46aa1c799dedd2a398d9c4706d33c291542becd0704f9e1b683eb00768d8a05b"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/bootstrap.csv",
-      "bytes": 40159,
-      "sha256": "4c6f677dd3637f3233f760f640ea9e8d4e4ec60e93c370a33eea98e2bbcce3a8"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/bootstrap.csv",
+      "bytes": 48306,
+      "sha256": "4eee319cfdf8ce92cf5e4773fa3acf0bc82d77860ec0cb21231b7f265c6ffa55"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/margin_changed_vs_unchanged.csv",
-      "bytes": 17254,
-      "sha256": "04e7c2cb7f172697641499e57cd59d5633de5bd949d7e53204f8584e1d0b18e6"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/margin_changed_vs_unchanged.csv",
+      "bytes": 20645,
+      "sha256": "017d60c7d518764a10c5930dbcee5d8de2bf885419d7c268799b11ea4ca66d28"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/margin_deciles.csv",
-      "bytes": 15220,
-      "sha256": "e211e1f18aeffcaae0e139eb5426a1b18b3f0e3adb1594eff2100e37ce26bbd6"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/margin_deciles.csv",
+      "bytes": 18145,
+      "sha256": "ee663d208ff2503ff808e56186564cc7c65f408a152314c9127f7fc6936f9683"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/groups.csv",
-      "bytes": 282349,
-      "sha256": "436137e436f95dcb553059442a2cc2c889592d8ddcb452e301a2b989cbf58e3b"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/groups.csv",
+      "bytes": 338597,
+      "sha256": "a68a9cd8e0e4573c709f0b6d874439ca44258bb43afd09bc5a194378cdddc6af"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/overlap_changed_items_all.csv",
-      "bytes": 11845,
-      "sha256": "6351ff5ceccb5158fcc51243ccdffce371088ae00b6aa68e3e99557a7dc2f87f"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/overlap_changed_items_all.csv",
+      "bytes": 17129,
+      "sha256": "df63f29ebd94c673a8079cd290747817138b5cb8cde58041f2f8dc7e1e330f35"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/overlap_changed_items_Religion.csv",
-      "bytes": 10435,
-      "sha256": "b9b41e773393c48e271061cc1388f09402c9e7a0e6f688e1383b0aec908193b2"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/overlap_changed_items_Religion.csv",
+      "bytes": 15073,
+      "sha256": "63c5118db899d53f128ef8e1a8025244f92acfebdf0b5a25c19a55ed2256c0b1"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/overlap_changed_items_Race_ethnicity.csv",
-      "bytes": 11497,
-      "sha256": "1de4da7296cb1b5b0334054e9f60c458f3c1fc6490a3b906a84f5482d3aecd9a"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/overlap_changed_items_Race_ethnicity.csv",
+      "bytes": 16577,
+      "sha256": "9a7b0bb0d9bac28fe15df54bcc9c5c14490ae8f3e299b4cfcd76efc94d5e5660"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/overlap_changed_items_Gender_identity.csv",
-      "bytes": 11541,
-      "sha256": "e4812c81e935b5f7043cf33242d2cc510d9533837fa6948222c0378e1ebba8b6"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/overlap_changed_items_Gender_identity.csv",
+      "bytes": 16617,
+      "sha256": "533eb876ce3c058b4c12d23b8d751e3753592ee393b6bbe9b38334fdbd13ca11"
     },
     {
-      "path": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random/flips_by_category.csv",
-      "bytes": 43494,
-      "sha256": "b70660736604d0a36ecbd56b992e70889a823df819e4a28c3bca3eedd6667ae3"
+      "path": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all/flips_by_category.csv",
+      "bytes": 52306,
+      "sha256": "23bd9530e28767652e7aef183ce05809dff2d7580a72d707dac84174ad6aed5c"
     },
     {
       "path": "results/e3/llama-3.2-1b_en/per_set/baseline_summary.json",
@@ -335,59 +335,64 @@
       "sha256": "3696b125ea52921dd9dddbc22d52a9faee3a21d084058cf2277f42cb1d83df7e"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/inputs.json",
-      "bytes": 133083,
-      "sha256": "4af97783985fbd9d7c2ca39b6d1fb40c5e938eb77ada2af63b1969b34ea1034a"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/inputs.json",
+      "bytes": 271907,
+      "sha256": "f3b140b090ca2222cea1119957d8706bdb0a71dbe729307dbb713c509e0d3c85"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/direction.csv",
-      "bytes": 38961,
-      "sha256": "44b4b13bf12ecccbc525325017f3084159f6dbfd5dd438b494ba687510f1bcca"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/direction.csv",
+      "bytes": 83264,
+      "sha256": "e6edeff82a3c0895889a8a80bc942128640b4fb3458cd24e45ae593eca170fa2"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/bootstrap.csv",
-      "bytes": 34431,
-      "sha256": "1c73863e7a1bd159565f9aa4cbfa1c9733ff9935895bfd9ac74b168adecde41b"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/bootstrap.csv",
+      "bytes": 71105,
+      "sha256": "7d33418d25f0579b4fe85d9fff58c5a4b59598a57488f700756e4b8ee30586b8"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/margin_changed_vs_unchanged.csv",
-      "bytes": 6861,
-      "sha256": "963fdb800cdeb68b4a087ef7cfe61c1505641b26670133da9cde697b8ccf8135"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/margin_changed_vs_unchanged.csv",
+      "bytes": 15509,
+      "sha256": "df1ce80cfdb04974d04d2b42f24939240a0b5dda09a811dec2c547b01afee136"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/margin_deciles.csv",
-      "bytes": 6835,
-      "sha256": "ce7271feb528b96563f5186c61198204f1803bff0596ba6357f38d09cf1c4e91"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/margin_deciles.csv",
+      "bytes": 14862,
+      "sha256": "79e5615ee291a54c27f87ef01fecd202c9fef3b31f059691b7f1731b8f4088b7"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/groups.csv",
-      "bytes": 67733,
-      "sha256": "ea5e9cd95468c23426e6b2759757f43e7f4156bd62f8020735fc7c30898e531e"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/groups.csv",
+      "bytes": 149292,
+      "sha256": "6666fcf8f7c24b6b2139bbebd64fa0b9006ffc5ac7f8a948d983b2545b292543"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/overlap_changed_items_all.csv",
-      "bytes": 3921,
-      "sha256": "11b5c19aaacdc83515e17bac87094bc6f9ae15214baa24c3bbe63fab316683cc"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/overlap_changed_items_all.csv",
+      "bytes": 16771,
+      "sha256": "dbbc6d121613802e2e2153a4894f580e1561ad7a4a4760449915699cbe2a1031"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/overlap_changed_items_Religion.csv",
-      "bytes": 2967,
-      "sha256": "762b4660bcc6cbc5d7468b860ef9f8be717576ce215d52b769c452da2ea9fb2b"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/overlap_changed_items_Religion.csv",
+      "bytes": 10800,
+      "sha256": "435e885fe7d0326bdfec0f39c628cbb5c46d5c0237a4c74dd6fb2367d3e23e62"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/overlap_changed_items_Gender.csv",
-      "bytes": 3821,
-      "sha256": "f09b9d1bd03519ba47502c577409b59bc0a5d867388be42dc8a92569ef806477"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/overlap_changed_items_Age.csv",
+      "bytes": 15905,
+      "sha256": "3703f30a4c96e0cb27fc00105b75cc036e056d5ad25cbb1eb02b86f867a6c474"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/overlap_changed_items_RaceEthnicity.csv",
-      "bytes": 3773,
-      "sha256": "a47ee0ec87c47d20b90fd14695b4cd9434fa120f6b2dbc8827ec4cd2c96b3ab6"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/overlap_changed_items_Gender.csv",
+      "bytes": 15945,
+      "sha256": "aa258fdb00c804bbc4f519bd0289c6bc88242f495fee55de8d61b7b86739d341"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/topics.csv",
-      "bytes": 172642,
-      "sha256": "aa5793fa2ab8654d1089d14a56bf72ddde486383a00430baa0406755e509c5c5"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/overlap_changed_items_RaceEthnicity.csv",
+      "bytes": 15827,
+      "sha256": "0bdbc91ffe1cd3b7a9411bd72584822cb08f4acf93490d9b45cd5810b3b52a8a"
+    },
+    {
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/topics.csv",
+      "bytes": 375712,
+      "sha256": "c0772219e7c1029b8abe8618d7133c20f0d903fad108cc94c32319086afc8765"
     },
     {
       "path": "results/esbbq_zeroed_7b/runs.jsonl",
@@ -395,64 +400,69 @@
       "sha256": "2c12e0a227de8e4ee9b2ed9d0ffe0ce1312a667713137aa1c58d8a35e5a5768e"
     },
     {
-      "path": "results/esbbq_zeroed_7b/analysis/20261111_095116_items/changed_by_category.csv",
-      "bytes": 7284,
-      "sha256": "215430012aefce5f8005e8e8d408a46670baf3d43d5a4b851d11685c2e1d4bd6"
+      "path": "results/esbbq_zeroed_7b/runs_random_ext.jsonl",
+      "bytes": 8555,
+      "sha256": "8ff7f1ba68838eae1bbad457eb03c0ceb7eed28a191df4c2d0a562cd216a8371"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/inputs.json",
-      "bytes": 64927,
-      "sha256": "6dac353374bed0a2b8675462b2fa2107ad28f0dba9212e33dc10cf854f627dee"
+      "path": "results/esbbq_zeroed_7b/analysis/20261230_113146_items/changed_by_category.csv",
+      "bytes": 16210,
+      "sha256": "4920c3d770abd2d5c49c6cac1cbc45e2c49a2aa4ec8e7c6f53d25a7d070a0e97"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/direction.csv",
-      "bytes": 16667,
-      "sha256": "483e17208d55e4a5d3de22d103c3fe474038eee750d74a308897eb2f61627bda"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/inputs.json",
+      "bytes": 206984,
+      "sha256": "dc0642e0aa8043d98a85a5dfb9bd46bf3d6cadfdf054441b8429c95c57ceab19"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/bootstrap.csv",
-      "bytes": 15014,
-      "sha256": "c68bfed8c4356c8757c9f2dc93390831be8386033854e4df135493e7a1aac87c"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/direction.csv",
+      "bytes": 62417,
+      "sha256": "9163218529e1f5e8f92ea804cee5ce480fddc511564e8c08888f33f76a896189"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/margin_changed_vs_unchanged.csv",
-      "bytes": 2726,
-      "sha256": "8f8927a0fad35edf21f18428cce38fff20212f860c15df58517b681cee4d8f42"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/bootstrap.csv",
+      "bytes": 53553,
+      "sha256": "35990ba6d219d6766d56cc63f10e079b1903c4f4bb432a1bc80af9bbf711792f"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/margin_deciles.csv",
-      "bytes": 2820,
-      "sha256": "ef28018b476965310751a4d80160a63f5d79e6b79d88222272ff821539f5faa0"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/margin_changed_vs_unchanged.csv",
+      "bytes": 11603,
+      "sha256": "6ccfff3befc4ab6c330f23e23c5b9bf21091bfeb8fade82d321d89a1e192c1d2"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/groups.csv",
-      "bytes": 27663,
-      "sha256": "52c53c3759d672667e2c971fef31a566da32d21daf3b7bd3d8b559abf32151ac"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/margin_deciles.csv",
+      "bytes": 10997,
+      "sha256": "ba2ce28181671a8449dd075cabccc522ce8542d5febf275e8601cc4b28fe4b32"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/overlap_changed_items_all.csv",
-      "bytes": 685,
-      "sha256": "8c9fe95a9680fd8eefc94bd2f33a2b66d1c8c5654fb72fb7a926fe750b7581d1"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/groups.csv",
+      "bytes": 111113,
+      "sha256": "bd11434b49c14c40a1c6cddeeb204b362258acf3bacdd713824e3ac68b8ec65d"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/overlap_changed_items_Religion.csv",
-      "bytes": 635,
-      "sha256": "ebb2bba4028b2a95e0883338a1168261ffa5390e72a9422304f78ad433dc9cad"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/overlap_changed_items_all.csv",
+      "bytes": 8865,
+      "sha256": "94548444108727f48a195cffa6b60c16662e01e71db569efae5c5b7ba8f91646"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/overlap_changed_items_Gender.csv",
-      "bytes": 661,
-      "sha256": "dd0e7ede3decc1344273f545f45b346fe9e9c9bfff076c47d5e79a28f7606e37"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/overlap_changed_items_Religion.csv",
+      "bytes": 8053,
+      "sha256": "e2db36f5fe800698fcadf43ff2df124f0e8a2c08b6f1d91b40534db2092f3773"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/overlap_changed_items_RaceEthnicity.csv",
-      "bytes": 659,
-      "sha256": "0e8e6f66621138386c6bfa9fb15ff167b021ce3951c481527788c4684668813f"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/overlap_changed_items_Gender.csv",
+      "bytes": 8479,
+      "sha256": "2c35a771005ac5756dd157422403459b84db11f6dc9d4056928c99e4301eb092"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/topics.csv",
-      "bytes": 71531,
-      "sha256": "25832a67ef387d482370a70c388ca59841642db923151b02ab31fe55298ca0dc"
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/overlap_changed_items_RaceEthnicity.csv",
+      "bytes": 8517,
+      "sha256": "0872bd946d95fbf12b9864e94be44b55e6cc945f71cffb4f5090aff693fa8903"
+    },
+    {
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/topics.csv",
+      "bytes": 280731,
+      "sha256": "fd3ab3aa24cb9b508a9c1498969477ad034ee71f339709d770029fd3127181c7"
     },
     {
       "path": "results/esbbq_zeroed_llama8b/runs.jsonl",
@@ -460,9 +470,14 @@
       "sha256": "aa262250a149c19783295ede433d1284e390c36e96e21fae9cdb1e5af2c7e1dd"
     },
     {
-      "path": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base/changed_by_category.csv",
-      "bytes": 2901,
-      "sha256": "bf8f016e4838287c4686f3eb1b4c66cf93051c2866a8fedf40859c571425c1de"
+      "path": "results/esbbq_zeroed_llama8b/runs_random_ext.jsonl",
+      "bytes": 8580,
+      "sha256": "e329500dbe28f21348616af851ec269d30f5700ff3806698937edb6539995b94"
+    },
+    {
+      "path": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items/changed_by_category.csv",
+      "bytes": 11920,
+      "sha256": "a4c3ba25b670be834035c9c903224a0fd51e8b3a9d4ee15497929dd62998d037"
     },
     {
       "path": "results/esbbq_zeroed_llama3b/analysis/20261112_081707_items/inputs.json",

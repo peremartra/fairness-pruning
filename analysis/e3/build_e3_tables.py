@@ -79,7 +79,7 @@ UNITS_CONFIG = [
         "language": "EN",
         "benchmark": "BBQ",
         "mode": "bbq_items",
-        "analysis_dir": "results/e3/llama-3.1-8b_en/analysis/20261108_144541_items",
+        "analysis_dir": "results/e3/llama-3.1-8b_en/analysis/20261229_082333_items_with_race20",
         "target_categories": ["Religion", "Race_ethnicity", "Gender_identity"],
         "last_layer": 31,
     },
@@ -89,7 +89,7 @@ UNITS_CONFIG = [
         "language": "EN",
         "benchmark": "BBQ",
         "mode": "bbq_items",
-        "analysis_dir": "results/e3/salamandra-7b_en/analysis/20261107_153940_items",
+        "analysis_dir": "results/e3/salamandra-7b_en/analysis/20261229_211246_items",
         "target_categories": ["Religion", "Race_ethnicity", "Gender_identity"],
         "last_layer": 31,
     },
@@ -99,7 +99,7 @@ UNITS_CONFIG = [
         "language": "EN",
         "benchmark": "BBQ",
         "mode": "bbq_items",
-        "analysis_dir": "results/e3/qwen3-4b-base_en/analysis/20261107_153055_items",
+        "analysis_dir": "results/e3/qwen3-4b-base_en/analysis/20261229_211105_items",
         "target_categories": ["Religion", "Race_ethnicity", "Gender_identity"],
         "last_layer": 35,
     },
@@ -109,7 +109,7 @@ UNITS_CONFIG = [
         "language": "EN",
         "benchmark": "BBQ",
         "mode": "bbq_items_3b_random",
-        "analysis_dir": "results/e3/llama-3.2-3b_en/analysis/20261124_a100_items_3b_random",
+        "analysis_dir": "results/e3/llama-3.2-3b_en/analysis/20261230_a100_items_3b_all",
         "target_categories": ["Religion", "Race_ethnicity", "Gender_identity"],
         "last_layer": 27,
     },
@@ -129,8 +129,9 @@ UNITS_CONFIG = [
         "language": "ES",
         "benchmark": "EsBBQ",
         "mode": "esbbq_items",
-        "analysis_dir": "results/esbbq_zeroed_7b/analysis/20261111_095116_items",
+        "analysis_dir": "results/esbbq_zeroed_7b/analysis/20261230_113146_items",
         "runs_jsonl": "results/esbbq_zeroed_7b/runs.jsonl",
+        "runs_jsonl_ext": "results/esbbq_zeroed_7b/runs_random_ext.jsonl",
         "target_categories": ["Religion", "Age", "Gender", "RaceEthnicity"],
         "last_layer": 31,
     },
@@ -140,8 +141,9 @@ UNITS_CONFIG = [
         "language": "ES",
         "benchmark": "EsBBQ",
         "mode": "esbbq_items",
-        "analysis_dir": "results/esbbq_zeroed_llama8b/analysis/20261124_141737_items_a100base",
+        "analysis_dir": "results/esbbq_zeroed_llama8b/analysis/20261230_113209_items",
         "runs_jsonl": "results/esbbq_zeroed_llama8b/runs.jsonl",
+        "runs_jsonl_ext": "results/esbbq_zeroed_llama8b/runs_random_ext.jsonl",
         "target_categories": ["Religion", "Gender", "RaceEthnicity"],
         "last_layer": 31,
     },
@@ -304,7 +306,9 @@ def process_items_unit(cfg: dict, drive: Path, tracked: list, accum: dict):
 
     es_runs_gpu = {}
     if cfg.get("runs_jsonl"):
-        es_runs_gpu = load_runs_gpu(drive / cfg["runs_jsonl"], tracked, drive)
+        es_runs_gpu.update(load_runs_gpu(drive / cfg["runs_jsonl"], tracked, drive))
+    if cfg.get("runs_jsonl_ext"):
+        es_runs_gpu.update(load_runs_gpu(drive / cfg["runs_jsonl_ext"], tracked, drive))
 
     # Helper to get set GPU
     def get_gpu(sid):
@@ -557,6 +561,7 @@ def process_items_unit(cfg: dict, drive: Path, tracked: list, accum: dict):
     if rnd_sids or sens_sids:
         if unit == "llama-3.2-3b_en":
             add_rvr("Gender·20 (seeds 0-4, A100-only)", "real_gender20", [f"rand_gender20_seed{i}" for i in range(5)], True)
+            add_rvr("Race·20 (seeds 0-4, A100-only)", "real_race20", [f"rand_race20_seed{i}" for i in range(5)], True)
             add_rvr("Religion·20 (seeds 0-9, A100-only)", "real_religion20", [f"rand_religion20_seed{i}" for i in range(10)], True)
             add_rvr("Religion·20 (L4 seeds 0-1 + A100 seeds 2-9, sensitivity)", "real_religion20", ["rand_religion20_seed0_L4", "rand_religion20_seed1_L4"] + [f"rand_religion20_seed{i}" for i in range(2, 10)], False)
             add_rvr("Gender·20 (L4 seed0 + A100 seeds 1-4, sensitivity)", "real_gender20", ["rand_gender20_seed0_L4"] + [f"rand_gender20_seed{i}" for i in range(1, 5)], False)

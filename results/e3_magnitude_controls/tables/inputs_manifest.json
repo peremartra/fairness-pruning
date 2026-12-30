@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-30T11:32:21",
+  "script": "analysis/e3/build_magnitude_tables.py",
+  "script_sha256": "2511c3546d84fdcd6cb869231941a2f73a5a339181ef78210319270f51c78452",
+  "python": "3.14.2",
+  "pandas": "3.1.2",
+  "units": [
+    "llama-3.1-8b_en",
+    "salamandra-7b_en",
+    "qwen3-4b-base_en",
+    "llama-3.2-3b_en",
+    "salamandra-7b_es"
+  ],
+  "inputs": [
+    {
+      "rel_path": "results/e3_magnitude_controls/analysis/20261230_042408/summary.csv",
+      "bytes": 1875,
+      "sha256": "b21f632c88db8eb4b415d3c1362936d15f40c48581807f980d8967406e37b8ed"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/llama-3.1-8b_en/llama-3.1-8b_en_gender20_magnitude_manifest.json",
+      "bytes": 11667,
+      "sha256": "63d3b5b77aa5529103e5057b12181891a7396071e0fce2a85acb98aebe8192e0"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/analysis/20261230_030411/summary.csv",
+      "bytes": 1832,
+      "sha256": "9e97b069de2095af70bbc0e2cfd31d15bfd7be8cb3bde8a808ce4f9d41eb3212"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/salamandra-7b_en/salamandra-7b_en_gender20_magnitude_manifest.json",
+      "bytes": 12516,
+      "sha256": "e22e0bdbe1f77335046524cf2d62e356e69eb0d2c7fd4922e43bad6a1ea1b957"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/analysis/20261230_023402/summary.csv",
+      "bytes": 1840,
+      "sha256": "f62a3cceb5ea31a382fd9d427123f58a8fa37acd56bfbf52cdfe3aa1ca743aa6"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/qwen3-4b-base_en/qwen3-4b-base_en_gender20_magnitude_manifest.json",
+      "bytes": 11882,
+      "sha256": "be8edf47e945e063deeada18b4f5fdfc659c870d959661a890ca843f12e431b9"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/analysis/20261230_020222/summary.csv",
+      "bytes": 1882,
+      "sha256": "6cf7b563cb87b6137f82667069b4a971a1a54978a748693c32df486f380e4c55"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/llama-3.2-3b_en/llama-3.2-3b_en_gender20_magnitude_manifest.json",
+      "bytes": 12841,
+      "sha256": "f14d2f87bc2a63178129e4bf4aaba4d050d61540e964b97bf6fc84c3d714ea93"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/analysis/20261230_012459/summary.csv",
+      "bytes": 1756,
+      "sha256": "ab74a3741eff13cfdd4383a02ce55dead9040d6ae7ad0b7e0b974849f77128bb"
+    },
+    {
+      "rel_path": "results/e3_magnitude_controls/salamandra-7b_es/salamandra-7b_es_gender5_magnitude_manifest.json",
+      "bytes": 5179,
+      "sha256": "fe377b830f03f74e03de0249db153bb5b93fe82086d0620c8a1f6d4b96262712"
+    }
+  ]
+}
